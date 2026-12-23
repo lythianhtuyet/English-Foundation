@@ -317,7 +317,10 @@ const markBtns = () => `<div class="row tints"><button data-mark="w" aria-presse
 // Two words that are one word of the lesson (wakes up) get a sign first, so that both are coloured.
 const PAIRS = [...LESSON.words, ...LESSON.more || []].filter(([w]) => w.includes(' ')).map(([w]) => forms(w)), PAIR = PAIRS.length && new RegExp('\\b(?:' + PAIRS.join('|') + ')\\b', 'gi');
 const inPair = w => PG.read.mark(esc(w.slice(1)).replace(/^\p{L}+/u, '<i class="mw">$&</i>'));
-const spoken = (id, t) => `<span data-para="${id}">${(PAIR ? t.replace(PAIR, m => m.replace(/\S+/g, '\u0002$&')) : t).split(' ').map(w => `<span class="wd">${w[0] == '\u0002' ? inPair(w) : marked(w)}</span>`).join(' ')}</span>`;
+// Words that belong to a match of a pattern, by their place in the text. PG.read.group finds grammar of two or more words (more peaceful than). Each word is coloured on its own, because the reading lights up one word at a time.
+const hits = (t, rx) => { const s = new Set(); if (rx) for (const m of t.matchAll(rx)) { const n = t.slice(0, m.index).split(' ').length - 1; m[0].split(' ').forEach((_, i) => s.add(n + i)); } return s; };
+const inGroup = (w, pair) => { const [, a, b, c] = w.match(/^([^\p{L}]*)(.*?)([^\p{L}’]*)$/su), x = esc(b).replace(/&#39;/g, '’'); return `${esc(a)}<i class="mb">${pair ? `<i class="mw">${x}</i>` : x.replace(WORDS, '<i class="mw">$1</i>')}</i>${esc(c)}`; };
+const spoken = (id, t) => { const two = hits(t, PAIR), gr = hits(t, PG.read.group); return `<span data-para="${id}">${t.split(' ').map((w, i) => `<span class="wd">${gr.has(i) ? inGroup(w, two.has(i)) : two.has(i) ? inPair(' ' + w) : marked(w)}</span>`).join(' ')}</span>`; };
 const hearText = (ids, label) => `<button class="play go" data-hear="${ids}">${label}</button>`;
 function readText(ids, b) {
   const L = ids.map(i => $(`[data-para="${i}"]`)); let now = -1;

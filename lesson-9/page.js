@@ -8,7 +8,7 @@ LESSON.page = ({ P, quiz, mark, state, moreCards }) => {
     return `<h3>Build directions</h3><p>Choose how to move. Then choose a place.</p><div class="seg">${MOVES.map(([y], i) => `<button data-subj="${i}" aria-pressed="${i == m}">${y}</button>`).join('')}</div><div class="seg">${L.map((y, i) => `<button data-form="${i}" aria-pressed="${i == n}">${y}</button>`).join('')}</div><p class="mach" aria-live="polite">${say} <em>the</em> ${L[n]}.</p><p>${why}</p>`;
   };
   // The words for places and directions are the grammar of this lesson.
-  const way = t => t.replace(/(?<![\p{L}’])(on the (?:corner|left|right)|in front of|next to|opposite|between|behind|past|over|under|through|along|across|straight on|turn(?:s|ed)?\s+(?:left|right))(?![\p{L}])/giu, '<i class="mb">$&</i>');
+  const way = /(?<![\p{L}’])(?:on the (?:corner|left|right)|in front of|next to|opposite|between|behind|past|over|under|through|along|across|straight on|turn(?:s|ed)?\s+(?:left|right))(?![\p{L}])/giu;
   return {
     start: { title: 'My town', lead: 'Lesson 9, the second lesson of Topic 3: Home and Hometown. In this lesson you talk about places in your town and tell people the way.',
       first: () => `<h3>First, what do you see?</h3><p>Look at the picture above. How many places do you know in English? Who is lost? Then ask three people in your class: What is your favourite place in this town? Where is it?</p><div class="lines">${P('x-ask', LESSON.sample[0])}${P('x-answer', LESSON.sample[1])}</div>`,
@@ -23,7 +23,7 @@ LESSON.page = ({ P, quiz, mark, state, moreCards }) => {
       under: 'words show the place or the way.', use: 'Use these sentences to talk about a town.', notes: 'a or the, home and work, left and right' },
     listen: { title: 'Where’s the museum?', lead: 'Lucy is visiting Can Tho. She is looking for the museum, and she asks a man in the street.', art: talkMuseum, home: 'The cake is lost', homeLead: 'Bao takes food and cakes to people by motorbike. He calls Mrs Hanh because he can’t find her house.', homeArt: talkCake },
     speak: { title: 'Talk about your town', vstep: 'Your hometown is a very common topic in VSTEP Speaking, Part 1. In this lesson you also learn to tell somebody the way.', a: 'Is there a market near your home?', b: 'Yes, there is. It’s a five-minute walk from my house. Go straight on, past the school, and turn left. It’s opposite a small temple. I go there every morning with my mother. What about you? Where do you meet your friends?', pair: 'Look at the map in the Vocabulary tab. Choose a place, but do not say its name. Start at the bus stop and tell your partner the way: Go past the cinema and turn left at the traffic lights. Where is your partner now?' },
-    read: { title: 'Finding the way in the Mekong Delta', people: 'Three people, three places', email: 'An email from Trang', colour: 'Colour the words for places and directions', mark: way },
+    read: { title: 'Finding the way in the Mekong Delta', people: 'Three people, three places', email: 'An email from Trang', colour: 'Colour the words for places and directions', mark: t => t, group: way },
     home: ['Finish the steps you did not do in class. Then write a second draft.', 'Learn the 15 words and their phrases. Say park, pavement and post office with a push of air, and bank and bridge with your voice.', 'Record your answers to the ten speaking questions.']
   };
 };
