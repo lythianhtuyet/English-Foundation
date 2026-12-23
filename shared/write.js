@@ -12,7 +12,8 @@ const Write = (() => {
   function checks(k = w().task) {
     const t = text(k), T = W.tasks[k], u = o.used(t).length, n = o.count(t), x = flat(t), sents = t.split(/[.!?]+\s*/).filter(s => s.trim());
     const l = [[`${T.min} to ${T.max} words (you have ${n})`, n >= T.min && n <= T.max], [`At least six words from this lesson (you have ${u})`, u >= 6], ...W.checks.map(([a, rx]) => [a, rx.test(x)])];
-    if (k == 'e') l.push(['A greeting and an ending', /^\s*(dear|hi|hello)\b/i.test(x) && /\b(best wishes|write soon|see you|love|all the best|yours|bye)\b/i.test(x)], ['Two questions for Olivia', (x.match(/\?/g) || []).length > 1]);
+    const one = (T.points || []).some(q => /one question/.test(q));
+    if (k == 'e') l.push(['A greeting and an ending', /^\s*(dear|hi|hello)\b/i.test(x) && /\b(best wishes|write soon|see you|love|all the best|yours|bye)\b/i.test(x)], [`${one ? 'A question' : 'Two questions'} for ${T.title.split(' ').pop()}`, (x.match(/\?/g) || []).length > (one ? 0 : 1)]);
     l.push(['Capital letters: every sentence, and I', !!sents.length && sents.every(s => /^["“(]?[\p{Lu}\p{N}]/u.test(s.trim())) && !/(^|\s)i(?=['\s]|$)/.test(x)]);
     if (k == 'p') l.push(['A full stop at the end', /[.!?]["”]?\s*$/.test(t)]);
     l.push(['No empty gaps (…)', !!t.trim() && !/…|\.\.\./.test(t)]);
