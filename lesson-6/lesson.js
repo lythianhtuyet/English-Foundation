@@ -3,21 +3,38 @@ const LESSON = {
   id: 'l6',
   // [word, IPA, level, example, Vietnamese, example in Vietnamese, word class]
   words: [
-    ['cook', '/kʊk/', 'A1', 'My father is cooking dinner.', 'nấu ăn', 'Ba tôi đang nấu bữa tối.', 'v'],
+    ['cook', '/kʊk/', 'A1', 'My father is cooking rice.', 'nấu ăn', 'Ba tôi đang nấu cơm.', 'v'],
     ['wash', '/wɒʃ/', 'A1', 'She’s washing her hands.', 'rửa, giặt', 'Cô ấy đang rửa tay.', 'v'],
     ['clean', '/kliːn/', 'A1', 'We clean the house on Sunday.', 'lau dọn, làm sạch', 'Chúng tôi lau dọn nhà vào Chủ nhật.', 'v'],
-    ['busy', '/ˈbɪzi/', 'A1', 'I’m busy this morning.', 'bận rộn', 'Sáng nay tôi bận.', 'adj'],
+    ['busy', '/ˈbɪzi/', 'A1', 'I’m having a busy morning.', 'bận rộn', 'Sáng nay tôi rất bận rộn.', 'adj'],
     ['homework', '/ˈhəʊmwɜːk/', 'A1', 'I do my homework in the evening.', 'bài tập về nhà', 'Tôi làm bài tập về nhà vào buổi tối.', 'n'],
     ['shopping', '/ˈʃɒpɪŋ/', 'A1', 'He does the shopping at the market.', 'việc mua sắm', 'Anh ấy đi mua đồ ở chợ.', 'n'],
     ['dishes', '/ˈdɪʃɪz/', 'A1', 'Who’s washing the dishes?', 'chén đĩa', 'Ai đang rửa chén vậy?', 'n pl'],
-    ['floor', '/flɔː/', 'A1', 'The floor is wet. Be careful!', 'sàn nhà', 'Sàn nhà đang ướt. Cẩn thận nhé!', 'n'],
+    ['floor', '/flɔː/', 'A1', 'Can you sweep the floor, please?', 'sàn nhà', 'Bạn quét nhà giúp mình được không?', 'n'],
     ['share', '/ʃeə/', 'A1', 'We share a room.', 'chia sẻ, dùng chung', 'Chúng tôi ở chung một phòng.', 'v'],
     ['housework', '/ˈhaʊswɜːk/', 'A2*', 'My brother does a lot of housework.', 'việc nhà', 'Anh trai tôi làm nhiều việc nhà.', 'n'],
     ['tidy', '/ˈtaɪdi/', 'A2', 'I’m tidying my desk.', 'dọn dẹp, sắp xếp gọn gàng', 'Tôi đang dọn bàn học của mình.', 'v'],
-    ['at the moment', '/ət ðə ˈməʊmənt/', 'A2*', 'She’s sleeping at the moment.', 'lúc này, ngay bây giờ', 'Lúc này cô ấy đang ngủ.', 'adv'],
-    ['rubbish', '/ˈrʌbɪʃ/', 'A2', 'Put the rubbish in this bag.', 'rác', 'Hãy bỏ rác vào túi này.', 'n'],
-    ['washing machine', '/ˈwɒʃɪŋ məʃiːn/', 'A2*', 'Our washing machine is very old.', 'máy giặt', 'Máy giặt của chúng tôi rất cũ.', 'n'],
-    ['mess', '/mes/', 'B1', 'My room is a mess!', 'sự bừa bộn', 'Phòng tôi bừa bộn quá!', 'n']],
+    ['at the moment', '/ət ðə ˈməʊmənt/', 'A2*', 'I’m busy at the moment.', 'lúc này, ngay bây giờ', 'Lúc này tôi đang bận.', 'adv'],
+    ['rubbish', '/ˈrʌbɪʃ/', 'A2', 'He’s taking out the rubbish.', 'rác', 'Anh ấy đang đem rác đi đổ.', 'n'],
+    ['washing machine', '/ˈwɒʃɪŋ məʃiːn/', 'A2*', 'Can I use the washing machine?', 'máy giặt', 'Tôi dùng máy giặt được không?', 'n'],
+    ['mess', '/mes/', 'B1', 'The children are making a mess.', 'sự bừa bộn', 'Bọn trẻ đang bày bừa.', 'n']],
+  // One common phrase for each word: [phrase, Vietnamese]. The clip is sound/c-<word>.mp3.
+  phrases: {
+    'cook': ['cook rice', 'nấu cơm'],
+    'wash': ['wash your hands', 'rửa tay'],
+    'clean': ['clean the house', 'lau dọn nhà'],
+    'busy': ['a busy morning', 'một buổi sáng bận rộn'],
+    'homework': ['do your homework', 'làm bài tập về nhà'],
+    'shopping': ['do the shopping', 'đi mua đồ'],
+    'dishes': ['wash the dishes', 'rửa chén'],
+    'floor': ['sweep the floor', 'quét nhà'],
+    'share': ['share a room', 'ở chung phòng'],
+    'housework': ['a lot of housework', 'nhiều việc nhà'],
+    'tidy': ['tidy your desk', 'dọn bàn học'],
+    'at the moment': ['busy at the moment', 'đang bận lúc này'],
+    'rubbish': ['take out the rubbish', 'đem rác đi đổ'],
+    'washing machine': ['use the washing machine', 'dùng máy giặt'],
+    'mess': ['make a mess', 'bày bừa'] },
   // Easier words for the home. They count as words of the lesson too.
   more: [
     ['kitchen', '/ˈkɪtʃɪn/', 'A1', 'They’re eating in the kitchen.', 'nhà bếp', 'Họ đang ăn trong bếp.', 'n'],
@@ -164,8 +181,8 @@ const END3 = ['/ʃ/', '/s/'];
 const QUIZ = {
   pic: { title: 'Look and choose', say: 'Look at the picture. Choose the best word.', items: [['cook', 'wash', 'share', 'floor'], ['wash', 'cook', 'homework', 'tidy'], ['homework', 'housework', 'shopping', 'dishes'], ['shopping', 'rubbish', 'homework', 'floor'], ['dishes', 'floor', 'mess', 'homework'], ['share', 'cook', 'busy', 'clean'], ['rubbish', 'dishes', 'washing machine', 'shopping'], ['washing machine', 'floor', 'rubbish', 'dishes'], ['mess', 'share', 'shopping', 'cook'], ['busy', 'share', 'floor', 'wash']].map(o => ({ pic: o[0], a: o[0], o: [...o].sort(), after: 'w-' + o[0] })) },
   e1: { title: 'Exercise 1', say: 'Which verb goes with it? Choose do, make, take out or wash.', items: [['_ my homework', 'do'], ['_ dinner', 'make'], ['_ the rubbish', 'take out'], ['_ the shopping', 'do'], ['_ my hands', 'wash'], ['_ a mess', 'make'], ['_ the housework', 'do'], ['_ my hair', 'wash'], ['_ the bed', 'make'], ['_ an English exercise', 'do']].map(([q, a]) => ({ q, a, o: ['do', 'make', 'take out', 'wash'], hint: 'Work and lessons: do. Something new, such as food or a mess: make. With water: wash.' })) },
-  e2: { title: 'Exercise 2', say: 'Complete the sentence. Choose a word from the box.', items: [
-    ['I can’t play now. I’m doing my English _.', 'homework'], ['Put your clothes in the _.', 'washing machine'], ['Your books are on the _. Pick them up, please!', 'floor'], ['I’m sorry, I can’t talk. I’m very _ today.', 'busy'], ['There are clothes and books everywhere! What a _!', 'mess'], ['We’ve got one pizza. Let’s _ it.', 'share'], ['She’s at the market. She’s doing the _.', 'shopping'], ['Dinner is finished. Who’s washing the _?', 'dishes'], ['This box is old and empty. It’s _. Put it outside.', 'rubbish'], ['I _ my desk every Friday, so I can find my pens on Monday.', 'tidy']].map(([q, a]) => ({ q, a, o: ['busy', 'dishes', 'floor', 'homework', 'mess', 'rubbish', 'share', 'shopping', 'tidy', 'washing machine'], after: 'w-' + a })) },
+  e2: { title: 'Exercise 2', say: 'Complete the conversation with a phrase from the box.', items: [
+    ['“Can I help you?” “Yes. Can you _? We need fish and eggs.”', 'do the shopping', 'shopping'], ['“The bag in the kitchen is full.” “OK, I can _.”', 'take out the rubbish', 'rubbish'], ['“My shirt is dirty.” “You can _. It’s next to the bathroom.”', 'use the washing machine', 'washing-machine'], ['“The baby is eating alone.” “Oh no! Babies always _ with food.”', 'make a mess', 'mess'], ['“I want to play a game!” “First _. Your English test is tomorrow.”', 'do your homework', 'homework'], ['“Dinner is ready!” “First you need to _, boys. Look at your fingers!”', 'wash your hands', 'wash'], ['“We’ve got no clean plates!” “Sorry! I can _ now.”', 'wash the dishes', 'dishes'], ['“I can’t find my pen.” “Then _! There are papers everywhere.”', 'tidy your desk', 'tidy'], ['“Have you got your own bedroom?” “No, my sister and I _.”', 'share a room', 'share'], ['“Can we talk?” “Sorry, not now. I’m _.”', 'busy at the moment', 'at-the-moment']].map(([q, a, w]) => ({ q, a, o: ['busy at the moment', 'do the shopping', 'do your homework', 'make a mess', 'share a room', 'take out the rubbish', 'tidy your desk', 'use the washing machine', 'wash the dishes', 'wash your hands'], after: 'c-' + w })) },
   e3: { title: 'Exercise 3', say: 'Which sound does the word have: /ʃ/ or /s/? Say the word, then choose. After your answer you hear the word.', items: [['wash', 0], ['mess', 1], ['share', 0], ['house', 1], ['shop', 0], ['sleep', 1], ['fish', 0], ['this', 1], ['machine', 0], ['sing', 1]].map(([w, k]) => ({ big: w, o: END3, a: END3[k], ipa: 1, after: 'x-' + w, hint: 'The letters sh are always /ʃ/ in these words. In machine, the letters ch are /ʃ/ too.' })) },
   e4: { title: 'Exercise 4', say: 'Listen. Which word do you hear?', items: [['she', 'see', 0], ['sheet', 'seat', 1], ['shell', 'sell', 0], ['shine', 'sign', 1], ['short', 'sort', 0]].map(([x, y, k]) => ({ audio: 'p-' + [x, y][k], auto: 1, o: [x, y], a: [x, y][k] })) },
   e5: { title: 'Exercise 5', say: 'Choose the correct form.', items: [['Be quiet! The baby _.', 'is sleeping', ['sleeps', 'is sleeping', 'sleeping']], ['My mother _ dinner every evening.', 'makes', ['makes', 'is making', 'make']], ['Look! They _ our car.', 'are washing', ['wash', 'washing', 'are washing']], ['I _ my homework at the moment.', 'am doing', ['do', 'am doing', 'does']], ['He usually _ the shopping on Saturday.', 'does', ['is doing', 'do', 'does']], ['We _ now. We’re having lunch.', 'aren’t working', ['don’t work', 'aren’t working', 'not working']], ['_ she cleaning her room now?', 'Is', ['Does', 'Is', 'Are']], ['“Are you waiting for me?” “Yes, I _.”', 'am', ['do', 'wait', 'am']], ['This soup is great! I _ it.', 'love', ['love', 'am loving', 'loving']], ['She usually walks, but today she _ the bus.', 'is taking', ['takes', 'taking', 'is taking']]].map(([q, a, o]) => ({ q, a, o, hint: 'Is it happening now, or is it a routine? Look for now, at the moment, Look!, usually and every.' })) },
@@ -179,9 +196,9 @@ const QUIZ = {
   // Home exercise of the Vocabulary tab: 20 questions, all 15 words. The coursebook has the same questions, so change both.
   vhome: { title: 'Home exercise: 20 questions', words: 1, say: 'Do this at home, without looking at the cards. It checks all 15 words of the lesson.', items: [
     ...[['A machine that washes your clothes.', 'washing machine', ['kitchen', 'washing machine', 'rubbish', 'floor']], ['Exercises that you do at home for school.', 'homework', ['housework', 'shopping', 'homework', 'mess']], ['Cooking, washing and cleaning at home.', 'housework', ['homework', 'housework', 'shopping', 'dishes']], ['Things you don’t want. You put them in a bag and take them out.', 'rubbish', ['dishes', 'floor', 'homework', 'rubbish']], ['You walk on it in a room.', 'floor', ['floor', 'mess', 'dishes', 'share']]].map(([big, a, o]) => ({ note: 'Read the meaning. Choose the word.', big, a, o, after: 'w-' + a })),
-    ...['busy', 'share', 'wash', 'tidy', 'dishes'].map(w => ({ note: 'Listen and read the sounds. Write the word.', big: `<span class="ipa">${LESSON.words.find(x => x[0] == w)[1]}</span>`, audio: 'w-' + w, a: [w] })),
+    ...['busy', 'at the moment', 'wash', 'tidy', 'dishes'].map(w => ({ note: `Listen and read the sounds. Write the ${w.includes(' ') ? 'three words' : 'word'}.`, big: `<span class="ipa">${LESSON.words.find(x => x[0] == w)[1]}</span>`, audio: 'w-' + w, a: [w] })),
     ...[['I love food, but I can’t _ it.', 'cook'], ['Please _ the table with this cloth. It’s dirty.', 'clean'], ['Look at these clothes and papers! What a _!', 'mess'], ['She does the _ at a big market near her home.', 'shopping'], ['Friends _ their food and their stories.', 'share']].map(([q, ...a]) => ({ note: `Complete the sentence. The word starts with <b>${a[0][0]}</b> and has ${a[0].length} letters.`, q, a, after: 'w-' + a[0] })),
-    ...[['Dad is sleeping _. Please be quiet.', 'at the moment', ['at the moment', 'every day', 'usually']], ['I’m doing my _. The questions are difficult!', 'homework', ['housework', 'homework', 'shopping']], ['He’s got two jobs and three children. He’s always _.', 'busy', ['busy', 'tidy', 'free']], ['I _ my hands before lunch.', 'wash', ['tidy', 'clean up', 'wash']], ['Put your books on the shelf and _ your room.', 'tidy', ['tidy', 'cook', 'share']]].map(([q, a, o]) => ({ note: 'Be careful with these words. Choose the right one.', q, a, o, after: 'w-' + a }))] },
+    ...[['do …', 'a mess', ['the shopping', 'your homework', 'a mess', 'the housework'], 'mess'], ['make …', 'the dishes', ['dinner', 'the bed', 'a mess', 'the dishes'], 'dishes'], ['wash …', 'the rubbish', ['your hands', 'the rubbish', 'the car', 'your hair'], 'rubbish'], ['tidy …', 'your hands', ['your desk', 'your room', 'the kitchen', 'your hands'], 'tidy'], ['a busy …', 'homework', ['morning', 'street', 'homework', 'day'], 'busy']].map(([big, a, o, w]) => ({ note: 'Three answers are correct phrases. Which one is <b>not</b> correct?', big, a, o, w, after: 'c-' + w.replace(/ /g, '-'), hint: 'Look for the wrong phrase. Say each phrase aloud.' }))] },
   e8: { title: 'Exercise 8', say: 'Listen to Linh and Min-ho. Write one word.', items: [['Min-ho is cleaning the _.', 'kitchen'], ['His _ are on the bus from the airport.', 'parents'], ['Daniel is washing the _.', 'floor'], ['Khoi is taking out the _.', 'rubbish'], ['The three friends usually _ the cooking.', 'share'], ['Linh is at the _ now.', 'market'], ['She can buy some _ for lunch.', 'fish'], ['Linh can come at _.', 'eleven', '11']].map(([q, ...a]) => ({ q, a, hint: 'Listen again. Look at the words before the gap.' })) },
   e9: { title: 'Exercise 9', say: 'Listen again. True or false?', items: [['Min-ho cleans the kitchen every Saturday.', 1], ['Daniel is helping Min-ho.', 0], ['Khoi is cooking lunch.', 1], ['Linh can cook for them.', 0], ['Linh wants to wash the dishes.', 1]].map(([big, k]) => ({ big, o: ['True', 'False'], a: ['True', 'False'][k], hint: 'Listen again.' })) }
 };

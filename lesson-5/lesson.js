@@ -3,7 +3,7 @@ const LESSON = {
   id: 'l5',
   // [word, IPA, level, example, Vietnamese, example in Vietnamese, word class]
   words: [
-    ['hobby', '/ˈhɒbi/', 'A1', 'My hobby is cooking.', 'sở thích', 'Sở thích của tôi là nấu ăn.', 'n'],
+    ['hobby', '/ˈhɒbi/', 'A1', 'I want to start a new hobby.', 'sở thích', 'Tôi muốn bắt đầu một sở thích mới.', 'n'],
     ['swimming', '/ˈswɪmɪŋ/', 'A1', 'We go swimming on Sunday.', 'môn bơi, việc bơi lội', 'Chúng tôi đi bơi vào Chủ nhật.', 'n'],
     ['music', '/ˈmjuːzɪk/', 'A1', 'I listen to music on the bus.', 'âm nhạc', 'Tôi nghe nhạc trên xe buýt.', 'n'],
     ['guitar', '/ɡɪˈtɑː/', 'A1', 'He plays the guitar.', 'đàn ghi-ta', 'Anh ấy chơi đàn ghi-ta.', 'n'],
@@ -11,13 +11,30 @@ const LESSON = {
     ['sometimes', '/ˈsʌmtaɪmz/', 'A1', 'I sometimes cook dinner.', 'đôi khi, thỉnh thoảng', 'Tôi thỉnh thoảng nấu bữa tối.', 'adv'],
     ['favourite', '/ˈfeɪvərɪt/', 'A1', 'Blue is my favourite colour.', 'yêu thích nhất', 'Màu xanh dương là màu tôi yêu thích nhất.', 'adj'],
     ['relax', '/rɪˈlæks/', 'A1', 'I relax at home after work.', 'thư giãn, nghỉ ngơi', 'Tôi thư giãn ở nhà sau giờ làm.', 'v'],
-    ['reading', '/ˈriːdɪŋ/', 'A1', 'Reading is good for your English.', 'việc đọc sách', 'Việc đọc sách tốt cho tiếng Anh của bạn.', 'n'],
-    ['team', '/tiːm/', 'A1', 'She’s in the school team.', 'đội, nhóm', 'Cô ấy ở trong đội của trường.', 'n'],
+    ['reading', '/ˈriːdɪŋ/', 'A1', 'My sister loves reading.', 'việc đọc sách', 'Chị tôi rất thích đọc sách.', 'n'],
+    ['team', '/tiːm/', 'A1', 'He plays in a football team.', 'đội, nhóm', 'Anh ấy chơi trong một đội bóng đá.', 'n'],
     ['cinema', '/ˈsɪnəmə/', 'A1', 'Let’s go to the cinema!', 'rạp chiếu phim', 'Mình đi xem phim ở rạp đi!', 'n'],
     ['activity', '/ækˈtɪvəti/', 'A1', 'Running is a healthy activity.', 'hoạt động', 'Chạy bộ là một hoạt động tốt cho sức khỏe.', 'n'],
     ['chess', '/tʃes/', 'A2*', 'My uncles often play chess.', 'cờ vua', 'Các chú của tôi thường chơi cờ vua.', 'n'],
-    ['creative', '/kriˈeɪtɪv/', 'A2', 'She’s creative. She makes her own bags.', 'sáng tạo', 'Cô ấy sáng tạo. Cô ấy tự làm túi xách.', 'adj'],
+    ['creative', '/kriˈeɪtɪv/', 'A2', 'She’s a creative person. She makes her own bags.', 'sáng tạo', 'Cô ấy là một người sáng tạo. Cô ấy tự làm túi xách.', 'adj'],
     ['leisure', '/ˈleʒə/', 'B1', 'What are your favourite leisure activities?', 'sự giải trí, thời gian rảnh', 'Các hoạt động giải trí bạn yêu thích là gì?', 'n']],
+  // One common phrase for each word: [phrase, Vietnamese]. The clip is sound/c-<word>.mp3.
+  phrases: {
+    'hobby': ['start a new hobby', 'bắt đầu một sở thích mới'],
+    'swimming': ['go swimming', 'đi bơi'],
+    'music': ['listen to music', 'nghe nhạc'],
+    'guitar': ['play the guitar', 'chơi đàn ghi-ta'],
+    'enjoy': ['enjoy the game', 'thích trò chơi'],
+    'sometimes': ['sometimes cook dinner', 'thỉnh thoảng nấu bữa tối'],
+    'favourite': ['my favourite colour', 'màu tôi yêu thích nhất'],
+    'relax': ['relax at home', 'thư giãn ở nhà'],
+    'reading': ['love reading', 'rất thích đọc sách'],
+    'team': ['a football team', 'đội bóng đá'],
+    'cinema': ['go to the cinema', 'đi xem phim ở rạp'],
+    'activity': ['a healthy activity', 'hoạt động tốt cho sức khỏe'],
+    'chess': ['play chess', 'chơi cờ vua'],
+    'creative': ['a creative person', 'một người sáng tạo'],
+    'leisure': ['leisure activities', 'các hoạt động giải trí'] },
   // Easier words for free time. They count as words of the lesson too.
   more: [
     ['football', '/ˈfʊtbɔːl/', 'A1', 'The boys play football after school.', 'bóng đá', 'Các cậu bé chơi bóng đá sau giờ học.', 'n'],
@@ -153,7 +170,7 @@ const LESSON = {
     goals: ['the learner’s favourite hobby and why he or she likes it', 'how often the learner does it and with whom', 'music, films or books the learner likes', 'sport: does the learner play in a team or watch it', 'something the learner doesn’t enjoy doing', 'what a friend or a person in the family does in his or her free time', 'how the learner relaxes after a hard day', 'the learner asks Emma one question with Do you …? or What do you …? (invite them to ask it)'] },
   react: ['And you? What do you like doing?', 'Really? How often do you do that?', 'Me too! I love it.', 'I don’t. It’s too difficult for me!', 'That sounds fun!'],
   extra: [['once a week', '/ˌwʌns ə ˈwiːk/', 'A1*', 'I go swimming once a week.'], ['good at', '/ˈɡʊd ət/', 'A1*', 'My brother is good at drawing.'], ['interested in', '/ˈɪntrəstɪd ɪn/', 'A1*', 'I’m interested in old films.']],
-  model: 'I work in the afternoon, so I don’t have a lot of free time. My favourite hobby is reading. I read every night because it helps me relax. I often go to the cinema with my friend Thao, but we don’t like sad films. I play badminton once a week. I’m not very good at it, but I enjoy it! At the weekend I love cooking for my friends.'
+  model: 'I work in the afternoon, so I don’t have a lot of free time. My favourite hobby is reading. I read every night before going to bed because it helps me relax. I often go to the cinema with my friend Thao, but we don’t like sad films. I play badminton once a week. I’m not very good at it, but I enjoy it! At the weekend I love cooking for my friends.'
 };
 LESSON.sample = ['What do you do in your free time?', 'I play football, and I listen to music.'];      // the two examples in the Start tab
 // What you see and hear when you press a part of the big picture.
@@ -164,8 +181,8 @@ const END3 = ['/iː/', '/ɪ/'];
 const QUIZ = {
   pic: { title: 'Look and choose', say: 'Look at the picture. Choose the best word.', items: [['guitar', 'team', 'cinema', 'reading'], ['swimming', 'chess', 'music', 'hobby'], ['chess', 'reading', 'relax', 'cinema'], ['cinema', 'team', 'swimming', 'creative'], ['team', 'guitar', 'reading', 'chess'], ['relax', 'swimming', 'team', 'music'], ['reading', 'cinema', 'guitar', 'enjoy'], ['creative', 'chess', 'swimming', 'music'], ['music', 'reading', 'team', 'chess'], ['sometimes', 'swimming', 'guitar', 'cinema']].map(o => ({ pic: o[0], a: o[0], o: [...o].sort(), after: 'w-' + o[0] })) },
   e1: { title: 'Exercise 1', say: 'Which verb goes with it? Choose play, go, watch or listen.', items: [['_ the guitar', 'play'], ['_ swimming', 'go'], ['_ a film', 'watch'], ['_ to music', 'listen'], ['_ chess with a friend', 'play'], ['_ to the cinema', 'go'], ['_ TV', 'watch'], ['_ in a football team', 'play'], ['_ dancing', 'go'], ['_ to the radio', 'listen']].map(([q, a]) => ({ q, a, o: ['play', 'go', 'watch', 'listen'], hint: 'Games and instruments: play. Activities with -ing: go. With your eyes: watch. With your ears: listen to.' })) },
-  e2: { title: 'Exercise 2', say: 'Complete the sentence. Choose a word from the box.', items: [
-    ['She makes toys from old boxes. She’s very _.', 'creative'], ['There are eleven players in a football _.', 'team'], ['We watch new films at the _.', 'cinema'], ['I work hard all week, so on Sunday I stay at home and _.', 'relax'], ['I love many colours, but blue is my _ colour.', 'favourite'], ['We play _ on a board with black and white squares.', 'chess'], ['I don’t go every week, but I _ go swimming with Emma.', 'sometimes'], ['They laugh a lot because they _ the game.', 'enjoy'], ['Dancing is a good _ for a big group.', 'activity'], ['The new _ centre has a pool, a cinema and a café.', 'leisure']].map(([q, a]) => ({ q, a, o: ['activity', 'chess', 'cinema', 'creative', 'enjoy', 'favourite', 'leisure', 'relax', 'sometimes', 'team'], after: 'w-' + a })) },
+  e2: { title: 'Exercise 2', say: 'Complete the conversation with a phrase from the box.', items: [
+    ['“It’s very hot today!” “Let’s _. The pool is open.”', 'go swimming', 'swimming'], ['“There’s a new film this week.” “Great! Let’s _ on Friday.”', 'go to the cinema', 'cinema'], ['“Do you go out on Sunday?” “No, I usually _ with a good book.”', 'relax at home', 'relax'], ['“I’m bored. I only watch TV.” “Then _. Try drawing or cooking!”', 'start a new hobby', 'hobby'], ['“Is your brother good at music?” “Yes, he can sing and _.”', 'play the guitar', 'guitar'], ['“What’s that board for?” “My uncles _ in the evening.”', 'play chess', 'chess'], ['“She makes all these bags.” “Wow, she’s _!”', 'a creative person', 'creative'], ['“How many players are there in _?” “Eleven.”', 'a football team', 'team'], ['“I want to feel better. What can I do?” “Walk every day. It’s _, and it’s free.”', 'a healthy activity', 'activity'], ['“What can people do at the new centre?” “A lot! There are ten _, for example dancing and chess.”', 'leisure activities', 'leisure']].map(([q, a, w]) => ({ q, a, o: ['a creative person', 'a football team', 'a healthy activity', 'go swimming', 'go to the cinema', 'leisure activities', 'play chess', 'play the guitar', 'relax at home', 'start a new hobby'], after: 'c-' + w })) },
   e3: { title: 'Exercise 3', say: 'Which sound does the word have: long /iː/ or short /ɪ/? Say the word, then choose. After your answer you hear the word.', items: [['team', 0], ['swim', 1], ['film', 1], ['read', 0], ['sing', 1], ['free', 0], ['week', 0], ['win', 1], ['quick', 1], ['meet', 0]].map(([w, k]) => ({ big: w, o: END3, a: END3[k], ipa: 1, after: 'x-' + w, hint: 'The letters ee and ea are usually long: /iː/. One letter i between consonants is usually short: /ɪ/.' })) },
   e4: { title: 'Exercise 4', say: 'Listen. Which word do you hear?', items: [['eat', 'it', 1], ['leave', 'live', 0], ['seat', 'sit', 1], ['feel', 'fill', 0], ['sheep', 'ship', 1]].map(([x, y, k]) => ({ audio: 'p-' + [x, y][k], auto: 1, o: [x, y], a: [x, y][k] })) },
   e5: { title: 'Exercise 5', say: 'Choose the correct word.', items: [['_ you like swimming?', 'Do', ['Do', 'Does', 'Are']], ['_ your father play chess?', 'Does', ['Do', 'Does', 'Is']], ['Does Linh _ reading?', 'enjoy', ['enjoys', 'enjoy', 'enjoying']], ['Where _ they play football?', 'do', ['do', 'does', 'are']], ['“Does she sing?” “Yes, she _.”', 'does', ['sings', 'is', 'does']], ['“Do you dance?” “No, I _.”', 'don’t', ['don’t', 'doesn’t', 'am not']], ['What _ Min-ho do on Sunday?', 'does', ['do', 'does', 'is']], ['_ you free this evening?', 'Are', ['Do', 'Does', 'Are']], ['How often _ your friends go to the cinema?', 'do', ['does', 'do', 'are']], ['I love _ to music.', 'listening', ['listen', 'listening', 'listens']]].map(([q, a, o]) => ({ q, a, o, hint: 'Look for the person: he, she, it and one person take does. Then look for the verb. No verb, only an adjective? Use am, is or are.' })) },
@@ -181,7 +198,7 @@ const QUIZ = {
     ...[['Something you like doing in your free time.', 'hobby', ['team', 'hobby', 'cinema', 'sometimes']], ['A group of people who play a game together.', 'team', ['team', 'chess', 'music', 'leisure']], ['A place where you watch films.', 'cinema', ['guitar', 'reading', 'cinema', 'activity']], ['A quiet game for two people on a board.', 'chess', ['swimming', 'music', 'team', 'chess']], ['The time when you don’t work or study.', 'leisure', ['creative', 'leisure', 'enjoy', 'favourite']]].map(([big, a, o]) => ({ note: 'Read the meaning. Choose the word.', big, a, o, after: 'w-' + a })),
     ...['guitar', 'music', 'favourite', 'creative', 'swimming'].map(w => ({ note: 'Listen and read the sounds. Write the word.', big: `<span class="ipa">${LESSON.words.find(x => x[0] == w)[1]}</span>`, audio: 'w-' + w, a: w == 'favourite' ? ['favourite', 'favorite'] : [w] })),
     ...[['The students _ the game. They want to play it again!', 'enjoy'], ['After a hard day, I _ in the garden with a cup of tea.', 'relax'], ['I usually walk to school, but I _ go by bus.', 'sometimes'], ['She has two hundred books, because she loves _.', 'reading'], ['Running is a healthy _ for young and old people.', 'activity']].map(([q, ...a]) => ({ note: `Complete the sentence. The word starts with <b>${a[0][0]}</b> and has ${a[0].length} letters.`, q, a, after: 'w-' + a[0] })),
-    ...[['I love all my teachers, but Emma is my _ teacher.', 'favourite', ['creative', 'favourite', 'leisure']], ['She draws and makes her own clothes. She’s very _.', 'creative', ['creative', 'favourite', 'sometimes']], ['It’s hot today. Let’s go _ in the pool.', 'swimming', ['reading', 'music', 'swimming']], ['He doesn’t go often. He goes _, maybe twice a month.', 'sometimes', ['sometimes', 'always', 'never']], ['I _ swimming because the water is cool.', 'enjoy', ['relax', 'enjoy', 'team']]].map(([q, a, o]) => ({ note: 'Be careful with these words. Choose the right one.', q, a, o, after: 'w-' + a }))] },
+    ...[['play …', 'swimming', ['chess', 'the guitar', 'football', 'swimming'], 'swimming'], ['listen to …', 'a picture', ['music', 'the radio', 'a picture', 'a song'], 'music'], ['go …', 'football', ['swimming', 'dancing', 'to the cinema', 'football'], 'cinema'], ['enjoy …', 'to swim', ['the film', 'to swim', 'reading', 'cooking'], 'enjoy'], ['relax …', 'a cup of tea', ['at home', 'in the garden', 'a cup of tea', 'with a book'], 'relax']].map(([big, a, o, w]) => ({ note: 'Three answers are correct phrases. Which one is <b>not</b> correct?', big, a, o, w, after: 'c-' + w.replace(/ /g, '-'), hint: 'Look for the wrong phrase. Say each phrase aloud.' }))] },
   e8: { title: 'Exercise 8', say: 'Listen to Linh and Min-ho. Write one word.', items: [['Linh has a _ about free time.', 'survey'], ['Min-ho is in a football _.', 'team'], ['They play every _ evening.', 'Tuesday'], ['He sometimes watches films at _.', 'home'], ['He plays the _, but he isn’t very good.', 'guitar'], ['His _ don’t like it.', 'neighbours', 'neighbors'], ['He goes swimming on _ morning.', 'Sunday'], ['Linh reads for an _ every night.', 'hour']].map(([q, ...a]) => ({ q, a, hint: 'Listen again. Look at the words before the gap.' })) },
   e9: { title: 'Exercise 9', say: 'Listen again. True or false?', items: [['Min-ho doesn’t want to answer questions.', 1], ['Football is his favourite activity.', 0], ['He often goes to the cinema.', 1], ['The pool is quiet on Sunday morning.', 0], ['Linh’s favourite activity is swimming.', 1]].map(([big, k]) => ({ big, o: ['True', 'False'], a: ['True', 'False'][k], hint: 'Listen again.' })) }
 };
