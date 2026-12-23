@@ -189,3 +189,5 @@ textarea{min-height:220px;resize:vertical;line-height:1.6}
 
 /* noun, adjective or adverb, after the IPA */
 .word abbr{font-style:italic;text-decoration:none;white-space:nowrap;color:var(--ink)}
+/* Lesson 4: eight pictures of a day */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:860px){.day{grid-template-columns:1fr 1fr;gap:10px}}

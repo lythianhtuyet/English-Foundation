@@ -1,0 +1,31 @@
+// Texts and small tools of Lesson 4 for app.js. Lesson words and exercises are in lesson.js, pictures in pictures.js.
+LESSON.page = ({ P, quiz, mark, state, moreCards }) => {
+  const spot = k => { const t = LESSON.towns.find(t => t[0] == k); return t ? `“${LESSON.spot(t)}”` : 'Choose a picture. What time is it? What does Linh do? Say it. Then press the picture.'; };
+  // Build a sentence: choose who, then what.
+  const WHOM = [['I'], ['you', 'You'], ['Linh', 'Linh', 1], ['Min-ho', 'Min-ho', 1], ['we', 'We'], ['my parents', 'My parents']];
+  const DO = [['get up at six', 'gets', 'get', 'up at six', '/s/'], ['study in the evening', 'studies', 'study', 'in the evening', '/z/'], ['finish work at five', 'finishes', 'finish', 'work at five', '/ɪz/']];
+  const machine = () => {
+    const [w, W = w, one] = WHOM[state().subj] || WHOM[0], n = state().form, [, s, v, rest, end] = DO[n], verb = one ? s : v;
+    return `<h3>Build a sentence</h3><p>Choose a person. Then choose an action.</p><div class="seg">${WHOM.map((x, i) => `<button data-subj="${i}" aria-pressed="${x[0] == w}">${x[0]}</button>`).join('')}</div><div class="seg">${DO.map((x, i) => `<button data-form="${i}" aria-pressed="${i == n}">${x[0]}</button>`).join('')}</div><p class="mach" aria-live="polite">${W} <em>${verb}</em> ${rest}.</p><p class="ask">${W} <em>${one ? 'doesn’t' : 'don’t'} ${v}</em> ${rest}.</p><p class="ask">${W} usually <em>${verb}</em> ${rest}.</p><p>${one ? `The verb takes an ending: ${s}. We say it with <span class="ipa">${end}</span>.` : 'The verb has no ending.'}</p>`;
+  };
+  // Verbs with -s, and don’t and doesn’t, are the grammar of this lesson. The texts are coloured word by word.
+  const S = 'arrives|asks|calls|changes|checks|cleans|doesn’t|don’t|finishes|gets|goes|happens|has|hates|leaves|likes|lives|misses|rings|runs|says|sleeps|starts|takes|tells|thinks|turns|visits|waits|wakes';
+  const ends = t => t.replace(RegExp(`(?<![\\p{L}’])(${S})(?![\\p{L}’])`, 'giu'), '<i class="mb">$&</i>');
+  return {
+    start: { title: 'My day', lead: 'Lesson 4, the first lesson of Topic 2: Daily Life and Free Time. In this lesson you tell the time and talk about your daily routine.',
+      first: () => `<h3>First, what time is it?</h3><p>Look at the picture above. What do people in Can Tho do at five in the morning? Then ask three people in your class the question. Who gets up first?</p><div class="lines">${P('x-ask', LESSON.sample[0])}${P('x-answer', LESSON.sample[1])}</div>`,
+      can: ['use 15 words for your day', 'tell the time', 'say the endings of gets, goes and finishes', 'use the present simple: I get up, she gets up, he doesn’t get up', 'ask and answer ten questions about routines', 'read about early and late workers in the Mekong Delta', 'plan, write and correct a text about your day'] },
+    vocab: { title: 'Daily routines', spot, more: () => `<div class="band"><div class="stackv"><h2>More words for the day</h2><p>You need these easier words too. Look at the picture and say the word. Then press the card.</p>${moreCards()}${quiz('e2')}</div></div>
+  <div class="band tint"><div class="stackv"><h2>Linh’s day: what time is it?</h2><p>Look at the clocks. Press a picture. Listen and repeat. Then say what you do at the same time.</p><p class="ask" id="townsay" aria-live="polite">${spot(state().town)}</p>${daySvg(state().town)}<div class="seg" id="towns">${LESSON.towns.map(([k, t]) => `<button data-town="${k}" aria-pressed="${state().town == k}">${t}</button>`).join('')}</div>
+  <p class="small">From 1 to 30 minutes, say past: ten past five, half past five. After 30 minutes, say to and the next hour: ten to six. Say a quarter for 15 minutes.</p></div></div>` },
+    pron: { title: 'The ending -s: gets, goes, finishes', lead: 'With he, she and it, the verb takes <b>-s</b>. You can say this ending in three ways. After <i class="ip">/p/, /t/, /k/, /f/</i> it is <i class="ip">/s/</i>: gets, wakes. After <i class="ip">/s/, /z/, /ʃ/, /tʃ/, /dʒ/</i> it is <i class="ip">/ɪz/</i>: finishes, watches. After all other sounds it is <i class="ip">/z/</i>: goes, plays. In Vietnamese, a word does not end like this, so some learners forget the ending: <b>She gets</b> sounds like <b>She get</b>.', hint: 'Listen again. Listen to the last sound.', tip: 'Say the ending every time, but do not make it too strong. Before a vowel, join it to the next word: gets‿up, finishes‿at.', video: ['671v4Iwg9Ao', 'Video: -s endings on verbs and nouns', 'The three sounds /s/, /z/ and /ɪz/. Opens YouTube.'] },
+    machine,
+    grammar: {
+      forms: () => { const T = LESSON.theory, list = L => `<ul class="poss wide2">${L.map(([a, b, e, n]) => `<li><b>${a}</b><span class="pat">${mark(b)}</span><span class="eg">${mark(e)}</span>${P('g-' + n, 'Listen')}</li>`).join('')}</ul>`; return `<h3>Positive and negative</h3>${list(T.own)}<h3>The ending with he, she, it</h3>${list(T.names)}`; },
+      under: 'words say how often or when.', use: 'Use the present simple for these six things.', notes: 'Time words, and be or do' },
+    listen: { title: 'A day with the photo club', lead: 'Daniel talks to Ha. She is in the Can Tho Photo Club, and Saturday is a long day.', art: talkClub, home: 'A nurse’s day', homeLead: 'Min-ho has some homework: a talk about daily routines. He talks to Thu, a nurse in Can Tho.', homeArt: talkNurse },
+    speak: { title: 'Talk about your day', vstep: 'Daily life is a common topic in VSTEP Speaking, Part 1.', a: 'What time do you usually wake up?', b: 'I usually wake up at half past five, but I don’t get up at once. First I look at my phone. And you?', pair: 'Work in groups of three. Say three true sentences and one false sentence about your day. Your group finds the false one. Then tell the class about one person: She gets up at five. She doesn’t have breakfast.' },
+    read: { title: 'Early and late', people: 'Three people, three routines', email: 'Daniel’s day in Can Tho', colour: 'Colour verbs with -s, don’t and doesn’t', mark: ends },
+    home: ['Finish the steps you did not do in class. Then write a second draft.', 'Learn the 15 words. Say she wakes up, she gets dressed, he finishes and he goes with a clear ending.', 'Record your answers to the ten speaking questions.']
+  };
+};

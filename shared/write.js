@@ -19,11 +19,12 @@ const Write = (() => {
     return l;
   }
   const checkHtml = () => { const u = o.used(text()); return `<h3>Check your text</h3><ul class="tick">${checks().map(([l, ok]) => `<li class="${ok ? 'ok' : ''}">${l}</li>`).join('')}</ul><h3>Words you can use</h3><ul class="chips">${[...LESSON.words, ...LESSON.more || []].map(([x]) => `<li class="${u.includes(x) ? 'ok' : ''}">${x}</li>`).join('')}</ul>`; };
-  // One tip for one sentence of the plan.
+  // One tip for one sentence of the plan. W.verbs: more verbs that the lesson uses.
+  const VERB = /\b(am|is|are|was|were|live|like|love|speak|study|work|have|has|come|want|learn|call|think|know|can|lives|likes|comes)\b|'(m|re|s)\b|n't\b/i;
   function tip(s) {
     const x = flat(s.trim()); if (!x) return ['', ''];
     const t = /…|\.\.\./.test(x) ? 'Put your own facts in the gaps (…).' : !/^["(]?[\p{Lu}\p{N}]/u.test(x) ? 'Start with a capital letter.' : /(^|\s)i(?=['\s]|$)/.test(x) ? 'Write I with a capital letter.' : /\b(have|has)\b.*\byears?\b/i.test(x) ? 'Use am for your age: I’m … years old.'
-      : !/\b(am|is|are|was|were|live|like|love|speak|study|work|have|has|come|want|learn|call|think|know|can|lives|likes|comes)\b|'(m|re|s)\b|n't\b/i.test(x) ? 'Is there a verb? Look for am, is or are.' : !/[.!?]["')]?$/.test(x) ? 'Finish with a full stop.' : '';
+      : !(VERB.test(x) || W.verbs?.test(x)) ? (W.verbs ? 'Is there a verb, such as get, have, work or am?' : 'Is there a verb? Look for am, is or are.') : !/[.!?]["')]?$/.test(x) ? 'Finish with a full stop.' : '';
     return t ? [t, 'no'] : ['The start, the verb and the end look good.', 'ok'];
   }
   const tipHtml = k => { const [t, c] = tip(w().rows[k] || ''); return t ? `<span class="judge ${c}">${t}</span>` : ''; };

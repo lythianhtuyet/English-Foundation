@@ -11,6 +11,7 @@ const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('
 const tickIcon = '<svg viewBox="0 0 16 16" aria-label="done"><path d="M2 8.5l4 4L14 4" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
 
 // ---- Sound ----
+const slug = w => w.replace(/ /g, '-');      // wake up: the clip is w-wake-up.mp3 and the card is card-wake-up
 const au = new Audio(); let queue = [], btnOn = null, onStep = null;
 function stop() { au.pause(); queue = []; btnOn?.classList.remove('on'); btnOn = null; onStep?.(-1); onStep = null; }
 function play(ids, btn, step) {
@@ -19,7 +20,7 @@ function play(ids, btn, step) {
 }
 function next(n) {
   if (!queue.length) return stop();
-  const f = queue.shift(); au.src = f.startsWith('blob:') ? f : 'sound/' + f + '.mp3'; au.playbackRate = st.slow ? .75 : 1; au.dataset.n = n; onStep?.(n);
+  const f = queue.shift(); au.src = f.startsWith('blob:') ? f : 'sound/' + slug(f) + '.mp3'; au.playbackRate = st.slow ? .75 : 1; au.dataset.n = n; onStep?.(n);
   au.play().catch(e => { if (e.name != 'AbortError') { stop(); toast('The sound did not play. Press the button again.'); } });
 }
 au.onended = () => { const n = +au.dataset.n + 1; setTimeout(() => btnOn && next(n), 250); };
@@ -98,15 +99,15 @@ V.start = () => { const [a, b] = progress(); return `<div class="hero">${hero()}
 // The 15 words of the lesson, and the extra words under them. A country card has two words: the country and the nationality.
 const MORE = LESSON.more || LESSON.countries.map(([c, ci, n, ni, e, cv, nv, t]) => [c, ci, 'A1*', e, cv, t, 'n', [n, ni, nv]]);
 const SETS = { all: LESSON.words, more: MORE }, clip = w => (MORE.some(r => r[0] == w && r[7]) ? 'n-' : 'w-') + w.toLowerCase();
-// How a word is used: n = noun, adj = adjective, adv = adverb, pl = plural.
-const KIND = { n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb' }, kind = k => ` <abbr title="${KIND[k]}">(${k})</abbr>`;
-const card = ([w, i, l, e, m, t, k, two]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${w}"><div class="turn">
+// How a word is used: v = verb, n = noun, adj = adjective, adv = adverb, pl = plural.
+const KIND = { v: 'verb', n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb' }, kind = k => ` <abbr title="${KIND[k]}">(${k})</abbr>`;
+const card = ([w, i, l, e, m, t, k, two]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${slug(w)}"><div class="turn">
   <button class="side front" data-flip="${w}" aria-label="${PIC[w].match(/aria-label="([^"]*)"/)[1]} Turn the card to see the word" ${b ? 'inert' : ''}>${PIC[w]}<span class="cue">What is the word?</span></button>
   <div class="side rear" data-flip="${w}" ${b ? '' : 'inert'}><b>${w}</b><p class="ipa">${i}${kind(k)}</p>${two ? `<b>${two[0]}</b><p class="ipa">${two[1]}${kind('adj')}</p>` : ''}<div class="top">${P(clip(w), 'Listen')}<span class="lv">${l}</span></div><p class="vi" lang="vi"><b>${m}</b>${two ? `<br><b>${two[2]}</b>` : ''}</p>${P('s-' + w.toLowerCase(), `<span>${e}</span>`, 'plain')}<p class="vi" lang="vi">${t}</p><button class="cue" data-flip="${w}">See the picture</button></div></div></article>`; };
 const allBack = set => SETS[set].every(([w]) => st.flip[w]);
 const allText = set => allBack(set) ? 'Show all pictures' : 'Show all words';
 function flip(w, to, sound) {
-  st.flip[w] = to; const c = $('#card-' + w), f = c.querySelector('.front'), b = c.querySelector('.rear');
+  st.flip[w] = to; const c = $('#card-' + slug(w)), f = c.querySelector('.front'), b = c.querySelector('.rear');
   c.classList.toggle('back', to); f.inert = to; b.inert = !to; for (const b of document.querySelectorAll('[data-act=all]')) b.textContent = allText(b.dataset.set);
   if (sound) { (to ? b.querySelector('.cue') : f).focus({ preventScroll: true }); to ? play([clip(w)], b.querySelector('.play')) : stop(); }
   save();
@@ -115,7 +116,7 @@ const allButton = set => `<button data-act="all" data-set="${set}">${allText(set
 const moreCards = () => `<div class="row">${P(MORE.map(r => clip(r[0])), `Play all ${MORE.length} ${LESSON.more ? 'words' : 'countries'}`, 'set')}${allButton('more')}</div><div class="cards n${MORE.length}">${MORE.map(card).join('')}</div>`;
 V.vocabulary = () => head(PG.vocab.title, 'Look at the picture and say the word. Then press the card. It turns, and you see and hear the word.', `<div class="row">${P(LESSON.words.map(w => 'w-' + w[0]), 'Play all 15 words', 'go')}<button data-jump="quiz-vhome">Go to the home exercise</button>${allButton('all')}${slowBtn()}</div>
   <div class="cards" id="cards">${LESSON.words.map(card).join('')}</div>
-  <p class="small">A1, A2 and B1 show how difficult a word is (Oxford 3000 word list). A star (*) means the word is not in the list, so the level is our estimate. After each word you see how we use it: n = noun, adj = adjective, adv = adverb, pl = plural.</p>`)
+  <p class="small">A1, A2 and B1 show how difficult a word is (Oxford 3000 word list). A star (*) means the word is not in the list, so the level is our estimate. After each word you see how we use it: v = verb, n = noun, adj = adjective, adv = adverb, pl = plural.</p>`)
   + `<div class="band tint"><div class="cols">${quiz('pic')}${quiz('e1')}</div></div>
   ${PG.vocab.more()}
   <div class="band"><div>${quiz('vhome')}</div></div>` + end('vocabulary');
@@ -301,7 +302,8 @@ function speak() {
 V.speaking = () => head(PG.speak.title, 'Listen to each question and record your answer. Give two sentences or more. You get feedback with the VSTEP speaking bands. ' + PG.speak.vstep)
   + `<div class="band tint"><div class="cols"><section class="quiz" id="speak">${speak()}</section><div class="stackv"><h3>Keep the conversation going</h3><p>After your answer, ask back or react.</p><ul class="chips">${LESSON.react.map(r => `<li>${r}</li>`).join('')}</ul><h3>Example</h3><p class="quote"><b>A:</b> ${PG.speak.a}<br><b>B:</b> ${PG.speak.b}</p><div class="stackv" id="profile">${Answer.profile()}</div><h3>In class</h3><p>${PG.speak.pair}</p><p class="small">Your browser writes down your words. Some browsers send your voice to their own speech service for this. The page checks your sounds on your own device. You do not have to give real personal details.</p></div></div></div>` + end('speaking');
 // LESSON.more: easier words that also count as words of the lesson. wife, wives and city, cities are one word.
-const forms = w => w.replace(/y$/, '(?:y|ies)').replace(/fe$/, '(?:fe|ves)') + '(?:e?s)?';
+// LESSON.forms: other forms of a word, such as woke up.
+const forms = w => LESSON.forms?.[w] || w.replace(/y$/, '(?:y|ies)').replace(/fe$/, '(?:fe|ves)') + '(?:e?s)?';
 const used = t => [...LESSON.words, ...LESSON.more || []].filter(([w]) => new RegExp('\\b' + forms(w) + '\\b', 'i').test(t)).map(w => w[0]);
 const count = t => (t.match(/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu) || []).length;
 // Reading. marked() finds the words and the grammar of the lesson, so that the two buttons can colour them.
@@ -310,7 +312,10 @@ const marked = t => PG.read.mark(esc(t).replace(/&#39;/g, '’').replace(WORDS, 
 const gloss = L => `<h3>Words to help you</h3><ul class="gloss">${L.map(([w, i, m]) => `<li><b>${w}</b> <span class="ipa">${i}</span> ${m}</li>`).join('')}</ul>`;
 const markBtns = () => `<div class="row tints"><button data-mark="w" aria-pressed="${st.mark == 'w'}">Colour the words of this lesson</button><button data-mark="b" aria-pressed="${st.mark == 'b'}">${PG.read.colour}</button></div>`;
 // A paragraph that can be read aloud: every word is a span, and data-para is the name of its clip.
-const spoken = (id, t) => `<span data-para="${id}">${t.split(' ').map(w => `<span class="wd">${marked(w)}</span>`).join(' ')}</span>`;
+// Two words that are one word of the lesson (wakes up) get a sign first, so that both are coloured.
+const PAIRS = [...LESSON.words, ...LESSON.more || []].filter(([w]) => w.includes(' ')).map(([w]) => forms(w)), PAIR = PAIRS.length && new RegExp('\\b(?:' + PAIRS.join('|') + ')\\b', 'gi');
+const inPair = w => PG.read.mark(esc(w.slice(1)).replace(/^\p{L}+/u, '<i class="mw">$&</i>'));
+const spoken = (id, t) => `<span data-para="${id}">${(PAIR ? t.replace(PAIR, m => m.replace(/\S+/g, '\u0002$&')) : t).split(' ').map(w => `<span class="wd">${w[0] == '\u0002' ? inPair(w) : marked(w)}</span>`).join(' ')}</span>`;
 const hearText = (ids, label) => `<button class="play go" data-hear="${ids}">${label}</button>`;
 function readText(ids, b) {
   const L = ids.map(i => $(`[data-para="${i}"]`)); let now = -1;
@@ -364,7 +369,7 @@ const act = {
 main.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (a && e.target.tagName == 'BUTTON') { e.preventDefault(); location.hash = a.getAttribute('href'); return; }
   const b = e.target.closest('button,[data-town],[data-flip]'); if (!b || b.disabled) return; const d = b.dataset;
-  if (d.play) play(d.play.split(','), b, d.play.includes(',') && /\b(go|set)\b/.test(b.className) ? n => (b.classList.contains('set') ? MORE : LESSON.words).forEach(([w], i) => $('#card-' + w)?.classList.toggle('now', i == n)) : null);
+  if (d.play) play(d.play.split(','), b, d.play.includes(',') && /\b(go|set)\b/.test(b.className) ? n => (b.classList.contains('set') ? MORE : LESSON.words).forEach(([w], i) => $('#card-' + slug(w))?.classList.toggle('now', i == n)) : null);
   else if (d.flip) flip(d.flip, !st.flip[d.flip], true);
   else if (d.town) town(d.town);
   else if (d.read) { st.read = +d.read; st.readNote = ''; if (myVoice) { URL.revokeObjectURL(myVoice); myVoice = ''; } stop(); readDraw(`[data-read="${d.read}"]`); }
