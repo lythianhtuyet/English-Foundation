@@ -125,7 +125,7 @@ V.vocabulary = () => head(PG.vocab.title, 'Look at the picture and say the word.
 const yt = (id, t, sub) => `<a class="video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="9" fill="#d8322f"/><path d="M25 12L43 22L25 32Z" fill="#fff"/></svg><span><b>${t}</b><br>${sub}</span></a>`;
 function soundInfo() {
   const x = LESSON.sounds[st.snd];
-  return `<p class="ask"><span class="ipa">${x.s}</span> as in <b>${x.w}</b></p><ol>${x.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="row"><button class="play go" data-act="mouth">Watch and listen</button></div>${x.v ? yt(x.v, `Video: how to say ${x.s}`, 'BBC Learning English. Opens YouTube.') : ''}`;
+  return `<p class="ask"><span class="ipa">${x.s}</span> as in <b>${x.w}</b></p><ol>${x.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="row"><button class="play go" data-act="mouth">Watch and listen</button></div>${x.v ? yt(x.v, `Video: how to say ${x.s}`, (x.vs || 'BBC Learning English') + '. Opens YouTube.') : ''}`;
 }
 const soundBtns = () => LESSON.sounds.map((x, i) => `<button data-snd="${i}" aria-pressed="${i == st.snd}"><span class="ipa">${x.s}</span></button>`).join('');
 const guide = () => `<div class="band"><div class="stackv"><h2 id="guide">How to make the sound</h2><p>Choose a sound. Watch the mouth move, listen, and copy it. The blue arrow is the air. The yellow line is your voice.</p><div class="seg" id="sndbtns">${soundBtns()}</div><div class="cols"><div>${mouthSvg()}</div><div class="stackv" id="sndinfo">${soundInfo()}</div></div>
