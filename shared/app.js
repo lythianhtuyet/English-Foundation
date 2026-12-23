@@ -29,7 +29,7 @@ const slowBtn = () => `<button data-act="slow" aria-pressed="${st.slow}">${st.sl
 
 // ---- Checking answers ----
 // Makes short and full forms equal, and ignores capitals, final punctuation and extra spaces.
-const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\bcan't\b/g, 'can not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'s\b/g, ' is').replace(/[.,!?;:]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\bcan't\b/g, 'can not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'s got\b/g, ' has got').replace(/'s\b/g, ' is').replace(/[.,!?;:]/g, ' ').replace(/\s+/g, ' ').trim();
 const Q = id => st.q[id] ||= { i: 0, r: [] };
 const right = r => r && r.done;
 function quizHtml(id) {
@@ -43,7 +43,7 @@ function quizHtml(id) {
   if (it.q) b += `<p class="ask">${it.q.replace('_', `<span class="gap">${shown || '&nbsp;'}</span>`)}</p>`;
   if (it.audio) b += `<div class="row">${P(it.audio, 'Listen')}</div>`;
   if (it.o) b += `<div class="opts ${it.list ? 'list' : ''} ${it.ipa ? 'ipa' : ''}">${it.o.map((o, k) => `<button data-pick="${id}" data-v="${esc(o)}" class="${r?.done && o == it.a ? 'ok' : r?.tried?.includes(o) ? 'no' : ''}" ${r?.done || r?.tried?.includes(o) ? 'disabled' : ''}>${it.list ? `<b>${'ABCD'[k]}</b> ` : ''}${o}</button>`).join('')}</div>`;
-  else if (!r?.done) b += `${it.tiles ? `<div class="opts">${it.tiles.map(t => `<button data-tile="${id}" ${` ${st.draft[id + s.i] || ''} `.toLowerCase().includes(` ${t.toLowerCase()} `) ? 'disabled' : ''}>${t}</button>`).join('')}<button class="plainb" data-untile="${id}">Start again</button></div>` : ''}<form class="type" data-type="${id}"><input type="text" id="in-${id}" aria-label="Your answer" placeholder="${it.long ? 'Write the sentence' : 'Write one word'}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.draft[id + s.i] || '')}"><button class="go">Check</button></form>`;
+  else if (!r?.done) b += `${it.tiles ? `<div class="opts">${it.tiles.map(t => `<button data-tile="${id}" ${` ${st.draft[id + s.i] || ''} `.toLowerCase().includes(` ${t.toLowerCase()} `) ? 'disabled' : ''}>${t}</button>`).join('')}<button class="plainb" data-untile="${id}">Start again</button></div>` : ''}<form class="type" data-type="${id}"><input type="text" id="in-${id}" aria-label="Your answer" placeholder="${it.long ? 'Write the sentence' : it.letters ? 'Write the letters' : 'Write one word'}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.draft[id + s.i] || '')}"><button class="go">Check</button></form>`;
   const fb = !r ? '' : r.done ? (r.first ? `<p class="fb ok">Correct!${it.o ? '' : ' ' + shown}</p>` : r.told ? `<p class="fb no">The answer is: ${shown}</p>` : `<p class="fb ok">Correct! You got it on your second try.</p>`) : `<p class="fb no">Not yet. ${hint(it, r)} Try again.</p>`;
   const last = s.r.filter(right).length, ok = s.r.filter(x => x?.first).length;
   return `<div class="row"><h3>${z.title}</h3><span class="small">${last} of ${n} done</span></div><p>${z.say}</p>
@@ -60,7 +60,7 @@ function hint(it, r) {
   if (it.hint) return it.hint;
   if (it.o) return it.audio ? PG.pron.hint : 'Read it again.';
   const v = norm(r.tried.at(-1) || ''), a = norm(it.a[0]);
-  if (it.long && !/\b(am|is|are)\b/.test(v)) return 'Where is am, is or are?';
+  if (it.long && !/\b(am|is|are|have|has)\b/.test(v)) return /\bgot\b/.test(a) ? 'Where is have got or has got?' : 'Where is am, is or are?';
   if (it.long && v.split(' ').length != a.split(' ').length) return 'Check the number of words.';
   return it.long ? 'Check the word order and the verb.' : 'Check your spelling.';
 }
@@ -115,7 +115,7 @@ V.vocabulary = () => head(PG.vocab.title, 'Look at the picture and say the word.
 const yt = (id, t, sub) => `<a class="video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="9" fill="#d8322f"/><path d="M25 12L43 22L25 32Z" fill="#fff"/></svg><span><b>${t}</b><br>${sub}</span></a>`;
 function soundInfo() {
   const x = LESSON.sounds[st.snd];
-  return `<p class="ask"><span class="ipa">${x.s}</span> as in <b>${x.w}</b></p><ol>${x.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="row"><button class="play go" data-act="mouth">Watch and listen</button></div>${yt(x.v, `Video: how to say ${x.s}`, 'BBC Learning English. Opens YouTube.')}`;
+  return `<p class="ask"><span class="ipa">${x.s}</span> as in <b>${x.w}</b></p><ol>${x.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="row"><button class="play go" data-act="mouth">Watch and listen</button></div>${x.v ? yt(x.v, `Video: how to say ${x.s}`, 'BBC Learning English. Opens YouTube.') : ''}`;
 }
 const soundBtns = () => LESSON.sounds.map((x, i) => `<button data-snd="${i}" aria-pressed="${i == st.snd}"><span class="ipa">${x.s}</span></button>`).join('');
 const guide = () => `<div class="band"><div class="stackv"><h2 id="guide">How to make the sound</h2><p>Choose a sound. Watch the mouth move, listen, and copy it. The blue arrow is the air. The yellow line is your voice.</p><div class="seg" id="sndbtns">${soundBtns()}</div><div class="cols"><div>${mouthSvg()}</div><div class="stackv" id="sndinfo">${soundInfo()}</div></div>
@@ -260,10 +260,11 @@ function readLines(k, v, b) {
     if (now >= 0) { L[now].classList.add('now'); const r = L[now].getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 20) scrollBy({ top: r.top - innerHeight * .4, behavior: 'smooth' }); paint(); }
   });
 }
+const third = d => [...new Set(d.map(x => x[0]))][2];      // a third speaker, if there is one
 function playTalk(k, b) {
   const { d, pre } = CONV[k], box = $('#talk-' + k), end = d.length - 1; let at = -1;
   play(d.map((_, i) => pre + (i + 1)), b, n => {
-    box.className = 'talk ' + (n < 0 ? 'idle' : d[n][0] == d[0][0] ? 'on-l' : 'on-m');
+    box.className = 'talk ' + (n < 0 ? 'idle' : d[n][0] == d[0][0] ? 'on-l' : d[n][0] == third(d) ? 'on-r' : 'on-m');
     if (n < 0 && at == end && au.ended && !st.heard[k]) { st.heard[k] = true; save(); alongDraw(k); } at = n;
   });
 }
