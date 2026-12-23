@@ -59,7 +59,7 @@ const LESSON = {
       ['Another person’s routine', 'minho', 'Min-ho {gets up} at six. He {has} noodles for breakfast.', 'g-2', 'He, she, it: the verb takes -s.'],
       ['Facts about work and life', 'emma', 'Emma {teaches} English. She {lives} in Can Tho.', 'g-3', 'It is true now and for a long time.'],
       ['How often', 'trang', 'I [always] {study} in the evening. I’m [never] late.', 'g-4', 'Always, usually and never go before the verb, but after am, is, are.'],
-      ['Things you don’t do', 'daniel', 'I {don’t like} early mornings. My sister {doesn’t like} them too.', 'g-17', 'After don’t and doesn’t, the verb has no -s.'],
+      ['Things you don’t do', 'daniel', 'I {don’t like} early mornings. My sister {doesn’t like} late nights.', 'g-17', 'After don’t and doesn’t, the verb has no -s.'],
       ['Timetables', 'nam', 'The market {starts} at five and {finishes} at nine.', 'g-18', 'Two verbs, one subject: both verbs take -s.']],
     notes: [
       ['Tell the time', '5.00 <b>five o’clock</b> · 5.10 <b>ten past five</b> · 5.15 <b>a quarter past five</b> · 5.30 <b>half past five</b> · 5.45 <b>a quarter to six</b> · 5.50 <b>ten to six</b>'],
