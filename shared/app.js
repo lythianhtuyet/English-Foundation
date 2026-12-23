@@ -95,9 +95,9 @@ V.start = () => { const [a, b] = progress(); return `<div class="hero">${hero()}
   <div class="band"><div class="cols"><div class="stackv">${PG.start.first()}</div>
   <div class="stackv"><h3>After this lesson you can</h3><ul>${PG.start.can.map(x => `<li>${x}</li>`).join('')}</ul></div></div></div>`; };
 // Vocabulary card: the picture is on the front, the word is on the back.
-const card = ([w, i, l, e]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${w}"><div class="turn">
+const card = ([w, i, l, e, m, t]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${w}"><div class="turn">
   <button class="side front" data-flip="${w}" aria-label="${PIC[w].match(/aria-label="([^"]*)"/)[1]} Turn the card to see the word" ${b ? 'inert' : ''}>${PIC[w]}<span class="cue">What is the word?</span></button>
-  <div class="side rear" data-flip="${w}" ${b ? '' : 'inert'}><b>${w}</b><p class="ipa">${i}</p><div class="top">${P('w-' + w, 'Listen')}<span class="lv">${l}</span></div>${P('s-' + w, `<span>${e}</span>`, 'plain')}<button class="cue" data-flip="${w}">See the picture</button></div></div></article>`; };
+  <div class="side rear" data-flip="${w}" ${b ? '' : 'inert'}><b>${w}</b><p class="ipa">${i}</p><div class="top">${P('w-' + w, 'Listen')}<span class="lv">${l}</span></div><p class="vi" lang="vi"><b>${m}</b></p>${P('s-' + w, `<span>${e}</span>`, 'plain')}<p class="vi" lang="vi">${t}</p><button class="cue" data-flip="${w}">See the picture</button></div></div></article>`; };
 const allBack = () => LESSON.words.every(([w]) => st.flip[w]);
 const allText = () => allBack() ? 'Show all pictures' : 'Show all words';
 function flip(w, to, sound) {

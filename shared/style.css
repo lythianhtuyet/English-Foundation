@@ -181,3 +181,5 @@ textarea{min-height:220px;resize:vertical;line-height:1.6}
 .poss.wide2{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}.poss.wide2 li>b{font-size:17px}
 .poss em{font-style:normal;background:var(--sun);color:#12343a;border-radius:6px;padding:0 .2em}
 .ip{font-style:normal;white-space:nowrap}
+/* Vietnamese meaning and translation on the word cards */
+.rear .vi{margin:0;overflow-wrap:break-word;font-size:15px;line-height:1.4}.rear .top+.vi{margin-top:8px}.rear .vi b{font-size:17px;font-weight:700;line-height:1.35}.rear .plain{padding-bottom:0}
