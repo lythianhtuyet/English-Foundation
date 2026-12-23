@@ -88,7 +88,7 @@ Each "why": 1 or 2 short sentences to the learner in very easy English. Name som
   function taskHtml() {
     const k = w().task, T = task();
     return `<div class="seg">${Object.entries(W.tasks).map(([x, t]) => `<button data-write="task" data-k="${x}" aria-pressed="${x == k}">${t.name}</button>`).join('')}</div><p>${T.say}</p>
-    ${T.mail ? `<div class="cols"><article class="mail short"><div class="in"><h3>Olivia’s email</h3>${T.mail.map(p => `<p>${p}</p>`).join('')}</div></article><div class="stackv"><h3>In your email</h3><ul>${T.points.map(p => `<li>${p}</li>`).join('')}</ul><h3>Parts of an email</h3><ul class="gloss col">${T.parts.map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join('')}</ul><details><summary>See ${W.ui.by}’s email</summary><div class="quote">${T.model.map(p => `<p>${p}</p>`).join('')}</div></details></div></div>` : ''}
+    ${T.mail ? `<div class="cols"><article class="mail short"><div class="in"><h3>${T.title.split(' ').pop()}’s email</h3>${T.mail.map(p => `<p>${p}</p>`).join('')}</div></article><div class="stackv"><h3>In your email</h3><ul>${T.points.map(p => `<li>${p}</li>`).join('')}</ul><h3>Parts of an email</h3><ul class="gloss col">${T.parts.map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join('')}</ul><details><summary>See ${W.ui.by}’s email</summary><div class="quote">${T.model.map(p => `<p>${p}</p>`).join('')}</div></details></div></div>` : ''}
     <div class="wide"><div class="stackv"><label for="text"><b>My text</b></label><textarea id="text" spellcheck="false" maxlength="2500" placeholder="${T.first}">${safe(text())}</textarea><div class="row"><button class="go" id="wsend" data-write="send">Submit and check my text</button><button data-act="copy">Copy my text</button></div><p class="small">The check opens in Step 7, below.</p>
       <h3>Words that join ideas</h3><ul class="gloss col">${W.links.map(([a, b, c]) => `<li><b>${a}</b> ${b}: <i>${c}</i></li>`).join('')}</ul></div><div class="stackv" id="checks">${checkHtml()}</div></div>`;
   }
@@ -119,11 +119,27 @@ Each "why": 1 or 2 short sentences to the learner in very easy English. Name som
   const html = () => `<div class="band"><div class="stackv"><h2>${W.ui.title}</h2><p>${W.ui.lead} First you look at an example. Then you make sentences, plan, write, and make your text better.</p><div class="seg" id="wbar">${steps()}</div></div></div>`
     + step(1, 'Read an example', `What does ${W.ui.by} write about? In what order?`, `<div class="cols"><div class="stackv"><div class="row">${o.face('linh', '#fbd5e2')}${o.P('model', 'Listen')}</div><p class="quote">${LESSON.model}</p><h3>Extra language</h3><div class="lines">${LESSON.extra.map(([x, i, l, e], k) => o.P('e-' + (k + 1), `<span><b>${x}</b> <span class="ipa">${i}</span> ${l}<br>${e}</span>`)).join('')}</div></div>${o.quiz('w1')}</div>`, 1)
     + step(2, 'Make sentences', W.ui.step2, o.quiz('w2'))
-    + step(3, 'Make longer sentences', 'Join two short ideas. Longer sentences help you reach a higher band.', `<div class="cols"><div class="stackv"><ul class="gloss col">${W.links.slice(0, 3).map(([a, b, c]) => `<li><b>${a}</b> ${b}: <i>${c}</i></li>`).join('')}</ul></div>${o.quiz('w3')}</div>`, 1)
+    + step(3, 'Make longer sentences', `${W.joinSay || 'Join two short ideas.'} Longer sentences help you reach a higher band.`, `<div class="cols"><div class="stackv"><ul class="gloss col">${(W.boost ? W.links : W.links.slice(0, 3)).map(([a, b, c]) => `<li><b>${a}</b> ${b}: <i>${c}</i></li>`).join('')}</ul></div>${o.quiz('w3')}</div>${boostHtml()}`, 1)
     + step(4, 'Correct a draft', `This is ${W.ui.draftBy}’s first draft. Every sentence has a mistake.`, `<div class="cols"><p class="quote tip">${W.draft.join(' ')}</p>${o.quiz('w4')}</div>`)
     + step(5, W.ui.plan, `${W.ui.notes} Then change each note into a sentence. You do not have to give real personal details.`, `<ol class="plan">${planHtml()}</ol><div class="row"><button class="go" id="wjoin" data-write="join">Put my sentences together</button></div>`, 1)
     + step(6, 'Write', 'Read your sentences as one text. Join some of them. Then use the list to check your text.', `<div class="stackv" id="wtask">${taskHtml()}</div>`)
     + step(7, 'Make your text better', 'The page checks a few things in your text. Then read it again with the four questions, and write a better draft.', `<div class="wide"><section class="quiz" id="wreport">${reportHtml()}</section><aside class="stackv report" id="wside">${sideHtml()}</aside></div>`, 1);
+
+  /* ---------- Step 3, free practice (W.boost, from Lesson 8): own endings, and seven short sentences to make into a better text ---------- */
+  const own = () => w().own ||= { ends: [], text: '' };
+  function endTip(i) {
+    const v = (own().ends[i] || '').trim(), [a, z] = W.boost.ends[i]; if (!v) return '';
+    const t = v.split(/\s+/).length < 2 ? 'Write two words or more.' : z && /\btoo\b/i.test(v) ? 'Too is there already. Write only the middle part.' : !z && /^(so|where|also)\b/i.test(v) ? 'Do not write the joining word again.' : (z || / (so|where)$/.test(a)) && !(VERB.test(flat(v)) || W.verbs?.test(flat(v)) || /\b\w+(s|ed)\b/.test(v)) && v.split(/\s+/).length < 3 ? 'You need a person or a thing, and a verb.' : '';
+    return t ? `<span class="judge no">${t}</span>` : `<span class="judge ok">Read it aloud: ${safe(`${a} ${v.replace(/[.!?\s]+$/, '')}${z}.`)}</span>`;
+  }
+  const textChecks = () => { const t = flat(own().text), n = t.split(/[.!?]+(?:\s+|$)/).filter(s => s.trim()).length, B = W.boost; return [[`${B.to[0]} or ${B.to[1]} sentences (you have ${n})`, n >= B.to[0] && n <= B.to[1]], ...B.uses.map(([a, r]) => [a, r.test(t)]), ...B.facts.map(([a, r]) => ['the fact: ' + a, r.test(t)])]; };
+  const textHtml = () => { const l = textChecks(); return `<ul class="tick">${l.map(([a, ok]) => `<li class="${ok ? 'ok' : ''}">${a}</li>`).join('')}</ul>${l.every(x => x[1]) ? '<p class="fb ok">Well done! Now compare your text with one answer.</p>' : ''}`; };
+  function boostHtml() {
+    const B = W.boost; if (!B) return '';
+    return `<div class="stackv" id="wboost"><h3>Finish with your own ideas</h3><p>Write true sentences about your home. Then read them to your partner.</p><ol class="plan ends">${B.ends.map(([a, z, eg], i) => `<li><label for="we-${i}">${a} …${z}</label><input type="text" id="we-${i}" data-we="${i}" autocomplete="off" placeholder="${eg}" value="${safe(own().ends[i] || '')}"><div id="wet-${i}" aria-live="polite">${endTip(i)}</div></li>`).join('')}</ol>
+      <h3>Make the text better</h3><p>These ${B.from} short sentences sound like a list. Write them again as ${B.to[0]} or ${B.to[1]} longer sentences. Keep all the facts.</p><div class="cols"><div class="stackv"><p class="quote">${B.text.join(' ')}</p><label for="wbetter"><b>My better text</b></label><textarea id="wbetter" rows="5" maxlength="600" spellcheck="false">${safe(own().text)}</textarea><details><summary>See one answer</summary><p class="quote">${B.model}</p></details></div><div class="stackv" id="wbcheck">${textHtml()}</div></div>
+      <p class="small">The page looks for the joining words and the facts. It does not check all your grammar here, so ask your teacher or a friend to read your sentences.</p></div>`;
+  }
 
   const does = {
     go, send() { const f = w().fb[w().task]; if (f && f.text == text().trim().slice(0, 2500)) report('wfb'); else go(); $('#wreport').scrollIntoView({ block: 'start', behavior: 'smooth' }); }, stop() { busy?.ctl.abort(); busy = null; report('wgo'); },
@@ -140,9 +156,11 @@ Each "why": 1 or 2 short sentences to the learner in very easy English. Name som
   document.addEventListener('input', e => {
     const d = e.target.dataset || {};
     if (e.target.id == 'text') { setText(e.target.value); $('#checks').innerHTML = checkHtml(); const f = w().fb[w().task], same = f && f.text == text().trim().slice(0, 2500); if (!busy) { $('#wgo').disabled = !!same; const x = $('#wold'); if (x) x.hidden = same; } bar(); }
+    else if (e.target.id == 'wbetter') { own().text = e.target.value; o.save(); $('#wbcheck').innerHTML = textHtml(); }
+    else if (d.we) { own().ends[d.we] = e.target.value; o.save(); $('#wet-' + d.we).innerHTML = ''; }
     else if (d.wn) { w().notes[d.wn] = e.target.value; o.save(); }
     else if (d.wr) { w().rows[d.wr] = e.target.value; $('#wt-' + d.wr).innerHTML = ''; o.save(); }
   });
-  document.addEventListener('change', e => { const k = e.target.dataset?.wr; if (k) { $('#wt-' + k).innerHTML = tipHtml(k); bar(); } });
+  document.addEventListener('change', e => { const k = e.target.dataset?.wr, n = e.target.dataset?.we; if (n) $('#wet-' + n).innerHTML = endTip(n); if (k) { $('#wt-' + k).innerHTML = tipHtml(k); bar(); } });
   return { IDS, blank: () => ({ task: 'p', mail: '', notes: {}, rows: {}, fb: {} }), init(x) { o = x; Ears.ready('sample', s => { ai = s; }); }, html, bar, text, ready: () => checks('p').every(c => c[1]), drop() { busy?.ctl.abort(); busy = null; note = ''; sure = 0; } };
 })();

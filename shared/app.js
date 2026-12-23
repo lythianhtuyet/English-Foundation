@@ -54,7 +54,7 @@ function quizHtml(id) {
 }
 // The words to study again: the ones that were wrong the first time.
 function again(z, s) {
-  const w = [...new Set(z.items.filter((_, i) => !s.r[i].first).map(it => [it.a].flat()[0]))];
+  const w = [...new Set(z.items.filter((_, i) => !s.r[i].first).map(it => it.w || [it.a].flat()[0]))];
   return w.length ? `<p>Study these words again. Press a word to listen.</p><div class="row">${w.map(x => P('w-' + x, x)).join('')}</div>` : '<p class="fb ok">You know all 15 words. Well done!</p>';
 }
 function hint(it, r) {
@@ -101,9 +101,11 @@ const MORE = LESSON.more || LESSON.countries.map(([c, ci, n, ni, e, cv, nv, t]) 
 const SETS = { all: LESSON.words, more: MORE }, clip = w => (MORE.some(r => r[0] == w && r[7]) ? 'n-' : 'w-') + w.toLowerCase();
 // How a word is used: v = verb, n = noun, adj = adjective, adv = adverb, pl = plural.
 const KIND = { v: 'verb', n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb' }, kind = k => ` <abbr title="${KIND[k]}">(${k})</abbr>`;
+// The common phrase of a word, with its meaning (LESSON.phrases, from Lesson 8).
+const phrase = w => { const x = LESSON.phrases?.[w]; return x ? P('c-' + w, `<b>${x[0]}</b>`, 'plain phr') + `<p class="vi" lang="vi">${x[1]}</p>` : ''; };
 const card = ([w, i, l, e, m, t, k, two]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${slug(w)}"><div class="turn">
   <button class="side front" data-flip="${w}" aria-label="${PIC[w].match(/aria-label="([^"]*)"/)[1]} Turn the card to see the word" ${b ? 'inert' : ''}>${PIC[w]}<span class="cue">What is the word?</span></button>
-  <div class="side rear" data-flip="${w}" ${b ? '' : 'inert'}><b>${w}</b><p class="ipa">${i}${kind(k)}</p>${two ? `<b>${two[0]}</b><p class="ipa">${two[1]}${kind('adj')}</p>` : ''}<div class="top">${P(clip(w), 'Listen')}<span class="lv">${l}</span></div><p class="vi" lang="vi"><b>${m}</b>${two ? `<br><b>${two[2]}</b>` : ''}</p>${P('s-' + w.toLowerCase(), `<span>${e}</span>`, 'plain')}<p class="vi" lang="vi">${t}</p><button class="cue" data-flip="${w}">See the picture</button></div></div></article>`; };
+  <div class="side rear" data-flip="${w}" ${b ? '' : 'inert'}><b>${w}</b><p class="ipa">${i}${kind(k)}</p>${two ? `<b>${two[0]}</b><p class="ipa">${two[1]}${kind('adj')}</p>` : ''}<div class="top">${P(clip(w), 'Listen')}<span class="lv">${l}</span></div><p class="vi" lang="vi"><b>${m}</b>${two ? `<br><b>${two[2]}</b>` : ''}</p>${phrase(w)}${P('s-' + w.toLowerCase(), `<span>${e}</span>`, 'plain')}<p class="vi" lang="vi">${t}</p><button class="cue" data-flip="${w}">See the picture</button></div></div></article>`; };
 const allBack = set => SETS[set].every(([w]) => st.flip[w]);
 const allText = set => allBack(set) ? 'Show all pictures' : 'Show all words';
 function flip(w, to, sound) {
@@ -115,7 +117,7 @@ function flip(w, to, sound) {
 const allButton = set => `<button data-act="all" data-set="${set}">${allText(set)}</button>`;
 const moreCards = () => `<div class="row">${P(MORE.map(r => clip(r[0])), `Play all ${MORE.length} ${LESSON.more ? 'words' : 'countries'}`, 'set')}${allButton('more')}</div><div class="cards n${MORE.length}">${MORE.map(card).join('')}</div>`;
 V.vocabulary = () => head(PG.vocab.title, 'Look at the picture and say the word. Then press the card. It turns, and you see and hear the word.', `<div class="row">${P(LESSON.words.map(w => 'w-' + w[0]), 'Play all 15 words', 'go')}<button data-jump="quiz-vhome">Go to the home exercise</button>${allButton('all')}${slowBtn()}</div>
-  <div class="cards" id="cards">${LESSON.words.map(card).join('')}</div>
+  <div class="cards ${LESSON.phrases ? 'ph' : ''}" id="cards">${LESSON.words.map(card).join('')}</div>
   <p class="small">A1, A2 and B1 show how difficult a word is (Oxford 3000 word list). A star (*) means the word is not in the list, so the level is our estimate. After each word you see how we use it: v = verb, n = noun, adj = adjective, adv = adverb, pl = plural.</p>`)
   + `<div class="band tint"><div class="cols">${quiz('pic')}${quiz('e1')}</div></div>
   ${PG.vocab.more()}
