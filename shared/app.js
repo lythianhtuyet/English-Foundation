@@ -100,7 +100,7 @@ V.start = () => { const [a, b] = progress(); return `<div class="hero">${hero()}
 const MORE = LESSON.more || LESSON.countries.map(([c, ci, n, ni, e, cv, nv, t]) => [c, ci, 'A1*', e, cv, t, 'n', [n, ni, nv]]);
 const SETS = { all: LESSON.words, more: MORE }, clip = w => (MORE.some(r => r[0] == w && r[7]) ? 'n-' : 'w-') + w.toLowerCase();
 // How a word is used: v = verb, n = noun, adj = adjective, adv = adverb, pl = plural.
-const KIND = { v: 'verb', n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb' }, kind = k => ` <abbr title="${KIND[k]}">(${k})</abbr>`;
+const KIND = { v: 'verb', n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb', prep: 'preposition' }, kind = k => ` <abbr title="${KIND[k]}">(${k})</abbr>`;
 // The common phrase of a word, with its meaning (LESSON.phrases, from Lesson 8).
 const phrase = w => { const x = LESSON.phrases?.[w]; return x ? P('c-' + w, `<b>${x[0]}</b>`, 'plain phr') + `<p class="vi" lang="vi">${x[1]}</p>` : ''; };
 const card = ([w, i, l, e, m, t, k, two]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${slug(w)}"><div class="turn">
@@ -118,7 +118,7 @@ const allButton = set => `<button data-act="all" data-set="${set}">${allText(set
 const moreCards = () => `<div class="row">${P(MORE.map(r => clip(r[0])), `Play all ${MORE.length} ${LESSON.more ? 'words' : 'countries'}`, 'set')}${allButton('more')}</div><div class="cards n${MORE.length}">${MORE.map(card).join('')}</div>`;
 V.vocabulary = () => head(PG.vocab.title, 'Look at the picture and say the word. Then press the card. It turns, and you see and hear the word.', `<div class="row">${P(LESSON.words.map(w => 'w-' + w[0]), 'Play all 15 words', 'go')}<button data-jump="quiz-vhome">Go to the home exercise</button>${allButton('all')}${slowBtn()}</div>
   <div class="cards ${LESSON.phrases ? 'ph' : ''}" id="cards">${LESSON.words.map(card).join('')}</div>
-  <p class="small">A1, A2 and B1 show how difficult a word is (Oxford 3000 word list). A star (*) means the word is not in the list, so the level is our estimate. After each word you see how we use it: v = verb, n = noun, adj = adjective, adv = adverb, pl = plural.</p>`)
+  <p class="small">A1, A2 and B1 show how difficult a word is (Oxford 3000 word list). A star (*) means the word is not in the list, so the level is our estimate. After each word you see how we use it: v = verb, n = noun, adj = adjective, adv = adverb, prep = preposition, pl = plural.</p>`)
   + `<div class="band tint"><div class="cols">${quiz('pic')}${quiz('e1')}</div></div>
   ${PG.vocab.more()}
   <div class="band"><div>${quiz('vhome')}</div></div>` + end('vocabulary');
