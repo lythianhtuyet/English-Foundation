@@ -1,0 +1,32 @@
+// Texts and small tools of Lesson 6 for app.js. Lesson words and exercises are in lesson.js, pictures in pictures.js.
+LESSON.page = ({ P, quiz, mark, state, moreCards }) => {
+  const spot = k => { const t = LESSON.towns.find(t => t[0] == k); return t ? `“${LESSON.spot(t)}”` : 'Choose a picture. Ask the question and answer it. Then press the picture.'; };
+  // Build a sentence: choose who, then what kind of sentence.
+  const WHOM = [['I', 'am', '’m', 'wash'], ['My sister', 'is', ' is', 'washes'], ['Min-ho', 'is', ' is', 'washes'], ['We', 'are', '’re', 'wash'], ['My friends', 'are', ' are', 'wash']];
+  const KINDS = ['Now', 'Not now', 'Question', 'Every day'];
+  const machine = () => {
+    const x = WHOM[state().subj] || WHOM[0], [w, be, short, v] = x, n = state().form || 0, D = be[0].toUpperCase() + be.slice(1), low = /^(My|We)/.test(w) ? w[0].toLowerCase() + w.slice(1) : w, rest = 'the dishes';
+    const s = [`${w}<em>${short}</em> <em>washing</em> ${rest} at the moment.`, `${w}${w == 'I' ? '<em>’m not</em>' : ` <em>${be}n’t</em>`} <em>washing</em> ${rest} now.`, `<em>${D}</em> ${low} <em>washing</em> ${rest}?`, `${w} <em>${v}</em> ${rest} every day.`][n];
+    const why = [`Now: ${be} + verb + -ing.`, w == 'I' ? 'With I, say I’m not.' : `${be} + not = ${be}n’t.`, `In a question, ${be} goes first.`, v == 'wash' ? 'A routine: present simple. No am or are, and no -ing.' : 'A routine: present simple. One person: verb + -s or -es.'][n];
+    return `<h3>Build a sentence</h3><p>Choose a person. Then choose the kind of sentence.</p><div class="seg">${WHOM.map((y, i) => `<button data-subj="${i}" aria-pressed="${y == x}">${y[0]}</button>`).join('')}</div><div class="seg">${KINDS.map((y, i) => `<button data-form="${i}" aria-pressed="${i == n}">${y}</button>`).join('')}</div><p class="mach" aria-live="polite">${s}</p><p>${why}</p>`;
+  };
+  // Verbs with -ing are the grammar of this lesson. The texts are coloured word by word.
+  const ends = t => t.replace(/(?<![\p{L}’])(?!(?:morning|evening|nothing|something|everything|thing|spring|during)(?!\p{L}))\p{L}{2,}ing(?![\p{L}])/giu, '<i class="mb">$&</i>');
+  return {
+    start: { title: 'What are you doing?', lead: 'Lesson 6, the last lesson of Topic 2: Daily Life and Free Time. In this lesson you talk about what people are doing now and what they usually do.',
+      first: () => `<h3>First, what do you see?</h3><p>Look at the picture above. It’s Sunday morning. What are the people doing? Who is busy? Who isn’t busy? Then ask three people in your class: Who does the housework in your home?</p><div class="lines">${P('x-ask', LESSON.sample[0])}${P('x-answer', LESSON.sample[1])}</div>`,
+      can: ['use 15 words for housework and daily life', 'say /ʃ/ in wash and /s/ in mess', 'say what is happening now', 'use the present simple for routines and the present continuous for now', 'talk on the phone about what you are doing', 'read about busy people in the Mekong Delta', 'plan, write and correct a text about a day at home'] },
+    vocab: { title: 'Housework and daily life', spot, more: () => `<div class="band"><div class="stackv"><h2>More words for the home</h2><p>You need these easier words too. Look at the picture and say the word. Then press the card.</p>${moreCards()}${quiz('e2')}</div></div>
+  <div class="band tint"><div class="stackv"><h2>It’s seven o’clock in the evening. What are they doing?</h2><p>Look at the pictures. Ask and answer with your partner. Then press a picture to listen.</p><p class="ask" id="townsay" aria-live="polite">${spot(state().town)}</p>${daySvg(state().town)}<div class="seg" id="towns">${LESSON.towns.map(([k, t]) => `<button data-town="${k}" aria-pressed="${state().town == k}">${t}</button>`).join('')}</div>
+  <p class="small">What’s = What is. In the answer, she’s = she is, and he’s = he is.</p></div></div>` },
+    pron: { title: '/ʃ/ and /s/: wash, mess', lead: 'The sound <i class="ip">/ʃ/</i> is in <b>wash</b>, <b>share</b> and <b>rubbish</b>. Your lips are round, and your tongue is back. The sound <i class="ip">/s/</i> is in <b>mess</b>, <b>sleep</b> and <b>house</b>. Your lips are not round. Many learners say <b>see</b> for <b>she</b>, or lose the sound at the end: then <b>wash</b> sounds like “wat”.', hint: 'Listen again. Are the lips round (sh) or not (s)?', tip: 'The letters sh are always /ʃ/ in this lesson: shopping, dishes, rubbish. The letters ch are usually /tʃ/, as in kitchen, but in machine they are /ʃ/. A letter s can also be /z/: busy.', video: ['43eK8iTI3hA', 'Video: see or she? sell or shell?', 'The two sounds /s/ and /ʃ/. Opens YouTube.'] },
+    machine,
+    grammar: {
+      forms: () => { const T = LESSON.theory, list = L => `<ul class="poss wide2">${L.map(([a, b, e, n]) => `<li><b>${a}</b><span class="pat">${mark(b)}</span><span class="eg">${mark(e)}</span>${P('g-' + n, 'Listen')}</li>`).join('')}</ul>`; return `<h3>am, is, are + verb + -ing</h3>${list(T.own)}<h3>How to write the -ing form</h3>${list(T.names)}`; },
+      under: 'words show the spelling of -ing, or tell you when.', use: 'Use these sentences to talk about now and about every day.', notes: 'Now or every day, short answers, and do or make' },
+    listen: { title: 'A big mess', lead: 'It’s Saturday morning. Linh calls Min-ho. He’s very busy.', art: talkMess, home: 'A busy house in Sa Dec', homeLead: 'Tet is next week. Daniel makes a video call to Trang. She’s at her parents’ house.', homeArt: talkTet },
+    speak: { title: 'Talk about now and every day', vstep: 'Daily life and family are common topics in VSTEP Speaking, Part 1.', a: 'What are you doing at the moment?', b: 'I’m tidying my room because it’s a mess. I usually do that on Saturday, but my friends are coming today. What about you? Are you doing your homework?', pair: 'Mime an action, such as washing your hair or cooking soup. Do not speak. Your group asks: Are you washing the dishes? Say Yes, I am or No, I’m not. Then look around the class and say what five people are doing: Nga is writing. Two students are laughing.' },
+    read: { title: 'Busy people in the Mekong Delta', people: 'Three people, three busy mornings', email: 'An email from Min-ho', colour: 'Colour the verbs with -ing', mark: ends },
+    home: ['Finish the steps you did not do in class. Then write a second draft.', 'Learn the 15 words. Say wash, dishes and rubbish with /ʃ/, and mess and housework with /s/.', 'Record your answers to the ten speaking questions.']
+  };
+};
