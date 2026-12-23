@@ -18,7 +18,16 @@ const LESSON = {
     ['generous', '/ˈdʒenərəs/', 'B1', 'He’s generous with his time and money.', 'rộng rãi, hào phóng', 'Anh ấy rộng rãi cả về thời gian lẫn tiền bạc.'],
     ['hard-working', '/ˌhɑːd ˈwɜːkɪŋ/', 'B1*', 'My parents are hard-working.', 'chăm chỉ, siêng năng', 'Cha mẹ tôi chăm chỉ.']],
   // Easier words for hair and eyes. They count as words of the lesson too.
-  more: [['hair', '/heə/'], ['eyes', '/aɪz/'], ['glasses', '/ˈɡlɑːsɪz/'], ['long', '/lɒŋ/'], ['straight', '/streɪt/'], ['black', '/blæk/'], ['brown', '/braʊn/'], ['grey', '/ɡreɪ/']],
+  // Easier words. [word, IPA, level, example, Vietnamese, example in Vietnamese]
+  more: [
+    ['hair', '/heə/', 'A1', 'Her hair is beautiful.', 'tóc', 'Tóc của cô ấy đẹp.'],
+    ['eyes', '/aɪz/', 'A1', 'He’s got big eyes.', 'đôi mắt', 'Anh ấy có đôi mắt to.'],
+    ['glasses', '/ˈɡlɑːsɪz/', 'A1*', 'My brother has got glasses.', 'mắt kính', 'Anh trai tôi đeo kính.'],
+    ['long', '/lɒŋ/', 'A1', 'She’s got long hair.', 'dài', 'Cô ấy có mái tóc dài.'],
+    ['straight', '/streɪt/', 'A2', 'My hair is straight.', 'thẳng', 'Tóc tôi thẳng.'],
+    ['black', '/blæk/', 'A1', 'We’ve got black hair.', 'đen', 'Chúng tôi có tóc đen.'],
+    ['brown', '/braʊn/', 'A1', 'Emma has got brown hair.', 'nâu', 'Emma có tóc nâu.'],
+    ['grey', '/ɡreɪ/', 'A1', 'My grandfather’s hair is grey.', 'xám, bạc (tóc)', 'Tóc của ông tôi bạc.']],
   // The people in the big picture. [key, name, looks, character]
   towns: [['linh', 'Linh', 'She’s got long black hair.', 'She’s friendly.'], ['minho', 'Min-ho', 'He’s got short black hair and glasses.', 'He’s clever.'], ['trang', 'Trang', 'She’s tall and slim.', 'She’s a little shy.'], ['daniel', 'Daniel', 'He’s very tall, and he’s got brown hair.', 'He’s funny.'], ['emma', 'Emma', 'She’s got long brown hair.', 'She’s calm and kind.'], ['bay', 'Mr Bay', 'He’s short, and he’s got a grey beard.', 'He’s hard-working.'], ['khang', 'Khang', 'He’s got curly black hair.', 'He’s quiet.'], ['bong', 'Bong', 'She’s small, and she’s got curly hair.', 'She’s only two.']],
   pairs: [['back', 'black'], ['go', 'grow'], ['bed', 'bread'], ['side', 'slide'], ['fat', 'flat']],

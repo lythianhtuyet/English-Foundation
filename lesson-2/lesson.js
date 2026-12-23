@@ -18,7 +18,13 @@ const LESSON = {
     ['relative', '/ˈrelətɪv/', 'B1', 'My aunts, uncles and cousins are my relatives.', 'họ hàng, bà con', 'Cô, dì, chú, bác và anh chị em họ là bà con của tôi.'],
     ['generation', '/ˌdʒenəˈreɪʃn/', 'B1', 'My grandmother, my mother and I are three generations.', 'thế hệ', 'Bà tôi, mẹ tôi và tôi là ba thế hệ.']],
   // Easier family words. They count as words of the lesson too.
-  more: [['father', '/ˈfɑːðə/'], ['mother', '/ˈmʌðə/'], ['brother', '/ˈbrʌðə/'], ['sister', '/ˈsɪstə/'], ['grandfather', '/ˈɡrænfɑːðə/']],
+  // Easier words. [word, IPA, level, example, Vietnamese, example in Vietnamese]
+  more: [
+    ['father', '/ˈfɑːðə/', 'A1', 'My father is a farmer.', 'cha, ba', 'Cha tôi là nông dân.'],
+    ['mother', '/ˈmʌðə/', 'A1', 'Her mother is a nurse.', 'mẹ, má', 'Mẹ của cô ấy là y tá.'],
+    ['brother', '/ˈbrʌðə/', 'A1', 'His brother is a student.', 'anh trai, em trai', 'Em trai của anh ấy là sinh viên.'],
+    ['sister', '/ˈsɪstə/', 'A1', 'Our sister is married.', 'chị gái, em gái', 'Chị của chúng tôi đã có chồng.'],
+    ['grandfather', '/ˈɡrænfɑːðə/', 'A1', 'Their grandfather is from Ca Mau.', 'ông (nội, ngoại)', 'Ông của họ quê ở Cà Mau.']],
   // Mai's family. [key, name, who he or she is, more]
   towns: [['lan', 'Lan', 'grandmother', 'She’s seventy-five.'], ['hung', 'Hung', 'father', 'He’s a boat driver.'], ['thu', 'Thu', 'mother', 'She’s a nurse.'], ['hoa', 'Hoa', 'aunt', 'She’s a fruit farmer.'], ['phuc', 'Phuc', 'uncle', 'He’s Hoa’s husband.'], ['vy', 'Vy', 'brother’s wife', 'She’s a teacher.'], ['nam', 'Nam', 'brother', 'He’s married.'], ['an', 'An', 'cousin', 'She’s Binh’s twin sister.'], ['binh', 'Binh', 'cousin', 'He’s An’s twin brother.'], ['bong', 'Bong', 'niece', 'She’s Nam and Vy’s daughter.']],
   pairs: [['tree', 'three'], ['boat', 'both'], ['tank', 'thank'], ['day', 'they'], ['den', 'then']],

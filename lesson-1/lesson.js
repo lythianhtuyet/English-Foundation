@@ -17,13 +17,14 @@ const LESSON = {
     ['abroad', '/əˈbrɔːd/', 'A2', 'My sister is a student abroad.', 'ở nước ngoài', 'Chị tôi là sinh viên ở nước ngoài.'],
     ['hometown', '/ˈhəʊmtaʊn/', 'B1*', 'Ca Mau is my hometown.', 'quê, quê hương', 'Cà Mau là quê của tôi.'],
     ['graduate', '/ˈɡrædʒuət/', 'B1', 'He’s a graduate of Can Tho University.', 'người đã tốt nghiệp đại học', 'Anh ấy đã tốt nghiệp Đại học Cần Thơ.']],
+  // [country, IPA, nationality, IPA, example, country and nationality in Vietnamese, example in Vietnamese]
   countries: [
-    ['Vietnam', '/ˌviːetˈnæm/', 'Vietnamese', '/ˌviːetnəˈmiːz/'],
-    ['Japan', '/dʒəˈpæn/', 'Japanese', '/ˌdʒæpəˈniːz/'],
-    ['Korea', '/kəˈriːə/', 'Korean', '/kəˈriːən/'],
-    ['Thailand', '/ˈtaɪlænd/', 'Thai', '/taɪ/'],
-    ['England', '/ˈɪŋɡlənd/', 'English', '/ˈɪŋɡlɪʃ/'],
-    ['Australia', '/ɒˈstreɪliə/', 'Australian', '/ɒˈstreɪliən/']],
+    ['Vietnam', '/ˌviːetˈnæm/', 'Vietnamese', '/ˌviːetnəˈmiːz/', 'I’m from Vietnam. I’m Vietnamese.', 'Việt Nam', 'người Việt Nam', 'Tôi đến từ Việt Nam. Tôi là người Việt Nam.'],
+    ['Japan', '/dʒəˈpæn/', 'Japanese', '/ˌdʒæpəˈniːz/', 'Ken is from Japan. He’s Japanese.', 'Nhật Bản', 'người Nhật', 'Ken đến từ Nhật Bản. Anh ấy là người Nhật.'],
+    ['Korea', '/kəˈriːə/', 'Korean', '/kəˈriːən/', 'Min-ho is from Korea. He’s Korean.', 'Hàn Quốc', 'người Hàn Quốc', 'Min-ho đến từ Hàn Quốc. Anh ấy là người Hàn Quốc.'],
+    ['Thailand', '/ˈtaɪlænd/', 'Thai', '/taɪ/', 'They’re from Thailand. They’re Thai.', 'Thái Lan', 'người Thái', 'Họ đến từ Thái Lan. Họ là người Thái.'],
+    ['England', '/ˈɪŋɡlənd/', 'English', '/ˈɪŋɡlɪʃ/', 'Daniel is from England. He’s English.', 'nước Anh', 'người Anh', 'Daniel đến từ nước Anh. Anh ấy là người Anh.'],
+    ['Australia', '/ɒˈstreɪliə/', 'Australian', '/ɒˈstreɪliən/', 'Emma is from Australia. She’s Australian.', 'nước Úc', 'người Úc', 'Emma đến từ nước Úc. Cô ấy là người Úc.']],
   towns: [['cantho', 'Can Tho', 'e'], ['camau', 'Ca Mau', 'e'], ['vinhlong', 'Vinh Long', 'e'], ['sadec', 'Sa Dec', 'n'], ['longxuyen', 'Long Xuyen', 'w']],
   pairs: [['my', 'mine'], ['why', 'wife'], ['I', 'ice'], ['who', 'whose'], ['A', 'age']],
   // How to make each last sound. stop = the air stops first; then = the position after the air is let go.

@@ -183,3 +183,6 @@ textarea{min-height:220px;resize:vertical;line-height:1.6}
 .ip{font-style:normal;white-space:nowrap}
 /* Vietnamese meaning and translation on the word cards */
 .rear .vi{margin:0;overflow-wrap:break-word;font-size:15px;line-height:1.4}.rear .top+.vi{margin-top:8px}.rear .vi b{font-size:17px;font-weight:700;line-height:1.35}.rear .plain{padding-bottom:0}
+
+/* The extra words: 6 countries in rows of 3, 8 words in rows of 4. */
+@media(min-width:961px){.cards.n6{grid-template-columns:repeat(3,1fr);max-width:860px}.cards.n8{grid-template-columns:repeat(4,1fr)}}

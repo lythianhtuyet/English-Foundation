@@ -33,6 +33,15 @@ Object.assign(globalThis, { PIC: {
   generation: S('Three rows in one family: a grandmother, a mother and a daughter', bg('#e2dcf6') + [0, 1, 2].map(i => `<rect x="16" y="${10 + i * 68}" width="288" height="62" rx="12" fill="${['#cbbdf0', '#f7bcd2', '#ffe08a'][i]}"/>${txt(48, 50 + i * 68, i + 1, 30)}`).join('') + ln('M160 60V160') + av(160, 41, 27, 'lan') + av(160, 109, 27, 'thu') + av(160, 177, 27, me) + `<g fill="${C.ink}" font-size="15" font-weight="700"><text x="202" y="46">1951</text><text x="202" y="114">1979</text><text x="202" y="182">2006</text></g>`)
 } });
 
+// Pictures for the easier words (LESSON.more).
+Object.assign(PIC, {
+  father: S('A family tree. The man at the top has the yellow ring. His child is “me”.', bg('#ffe9a8') + ln('M104 70H226M165 70V136') + av(104, 76, 56, 'hung', { ring: 1 }) + av(234, 70, 36, 'thu', { dim: 1 }) + av(165, 162, 34, me, { label: 'me' })),
+  mother: S('A family tree. The woman at the top has the yellow ring. Her child is “me”.', bg('#d9ecd3') + ln('M94 70H216M155 70V136') + av(86, 70, 36, 'hung', { dim: 1 }) + av(216, 76, 56, 'thu', { ring: 1 }) + av(155, 162, 34, me, { label: 'me' })),
+  brother: S('A family tree. Two children have the same parents: “me”, and a boy with the yellow ring.', bg('#e2dcf6') + ln('M112 44H208M160 44V94M88 130V94H226V130') + av(112, 44, 28, 'hung', { dim: 1 }) + av(208, 44, 28, 'thu', { dim: 1 }) + av(88, 154, 34, me, { label: 'me' }) + av(226, 154, 50, 'nam', { ring: 1 })),
+  sister: S('A family tree. Two children have the same parents: “me”, and a girl with the yellow ring.', bg('#cfeaf4') + ln('M112 44H208M160 44V94M88 130V94H226V130') + av(112, 44, 28, 'hung', { dim: 1 }) + av(208, 44, 28, 'thu', { dim: 1 }) + av(88, 154, 34, 'nam', { label: 'me' }) + av(226, 154, 50, 'mai', { ring: 1 })),
+  grandfather: S('A family tree with three rows. The old man at the top has the yellow ring.', bg('#ffe2c7') + ln('M90 112H226M90 112V60M158 112V172') + av(90, 46, 34, 'grandpa', { ring: 1 }) + av(90, 122, 27, 'hung', { label: 'father' }) + av(226, 122, 27, 'thu', { dim: 1 }) + av(158, 178, 25, me, { label: 'me' }))
+});
+
 // Mai's family tree: a big, clickable picture in the Vocabulary tab.
 const TREE = { lan: [480, 56], hung: [170, 196], thu: [330, 196], hoa: [650, 196], phuc: [810, 196], vy: [60, 330], nam: [170, 330], me: [330, 330], an: [680, 330], binh: [790, 330], bong: [115, 446] };
 const treeSvg = sel => `<svg class="tree" viewBox="0 0 880 520" role="group" aria-label="Mai’s family tree with ten people"><rect width="880" height="520" fill="#e4f3ea"/><path d="M0 505Q220 480 440 500T880 492V520H0Z" fill="#8fcf9a"/>
