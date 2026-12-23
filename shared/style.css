@@ -186,3 +186,6 @@ textarea{min-height:220px;resize:vertical;line-height:1.6}
 
 /* The extra words: 6 countries in rows of 3, 8 words in rows of 4. */
 @media(min-width:961px){.cards.n6{grid-template-columns:repeat(3,1fr);max-width:860px}.cards.n8{grid-template-columns:repeat(4,1fr)}}
+
+/* noun, adjective or adverb, after the IPA */
+.word abbr{font-style:italic;text-decoration:none;white-space:nowrap;color:var(--ink)}
