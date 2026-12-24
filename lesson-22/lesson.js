@@ -52,8 +52,8 @@ const LESSON = {
   pairs: [['sick', 'sit'], ['back', 'bat'], ['knife', 'night'], ['mouth', 'mouse'], ['tooth', 'two']],
   // How to make each sound. stop = the air stops first; then = the second sound of a pair, or the position after the air is let go.
   sounds: [
-    { s: '/k/', w: 'back', pose: 'velar', air: 'mouth', voice: 0, v: 'd1jyIpAmLe8', how: ['Lift the back of your tongue. It touches the top of your mouth and stops the air.', 'Now let the air go: a small, quiet k.', 'Do not add a vowel. Say back, not back-uh.'] },
-    { s: '/f/', w: 'cough', pose: 'bite', air: 'mouth', voice: 0, v: 'vE12RFyH-hY', how: ['Put your top teeth on your bottom lip.', 'Blow, without your voice. The air does not stop.', 'Your lips do not close. If they close, you say cop.'] },
+    { s: '/k/', w: 'back', pose: 'velar', air: 'mouth', voice: 0, v: 'd1jyIpAmLe8', vs: 'A lesson on YouTube', how: ['Lift the back of your tongue. It touches the top of your mouth and stops the air.', 'Now let the air go: a small, quiet k.', 'Do not add a vowel. Say back, not back-uh.'] },
+    { s: '/f/', w: 'cough', pose: 'bite', air: 'mouth', voice: 0, v: 'vE12RFyH-hY', vs: 'A lesson on YouTube', how: ['Put your top teeth on your bottom lip.', 'Blow, without your voice. The air does not stop.', 'Your lips do not close. If they close, you say cop.'] },
     { s: '/θ/', w: 'tooth', pose: 'teeth', air: 'mouth', voice: 0, v: 'b4Aj3k65HSo', how: ['Put the tip of your tongue between your teeth.', 'Blow, without your voice. You can feel the air on your finger.', 'Do not stop the air. If you stop it, you say toot.'] },
     { s: '/ək/', w: 'stomach', pose: 'uh', then: 'velar', air: 'mouth', voice: 1, how: ['The letters ch are /k/ in stomach, headache and chemist.', 'Make a very short, quiet sound, as in the first part of about.', 'Then lift the back of your tongue for /k/: stomach.'] },
     { s: '/fs/', w: 'coughs', pose: 'bite', then: 'near', air: 'mouth', voice: 0, how: ['Start with /f/: your teeth are on your lip.', 'Take your teeth away and go to /s/. The air never stops.', 'You need both sounds: he coughs, she laughs.'] }],
