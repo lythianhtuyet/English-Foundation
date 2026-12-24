@@ -100,7 +100,7 @@ V.start = () => { const [a, b] = progress(); return `<div class="hero">${hero()}
 const MORE = LESSON.more || LESSON.countries.map(([c, ci, n, ni, e, cv, nv, t]) => [c, ci, 'A1*', e, cv, t, 'n', [n, ni, nv]]);
 const SETS = { all: LESSON.words, more: MORE }, clip = w => (MORE.some(r => r[0] == w && r[7]) ? 'n-' : 'w-') + w.toLowerCase();
 // How a word is used: v = verb, n = noun, adj = adjective, adv = adverb, pl = plural.
-const KIND = { v: 'verb', n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb', prep: 'preposition' }, kind = k => ` <abbr title="${KIND[k]}">(${k})</abbr>`;
+const KIND = { v: 'verb', n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb', prep: 'preposition', det: 'determiner' }, kind = k => ` <abbr title="${KIND[k]}">(${k})</abbr>`;
 // The common phrase of a word, with its meaning (LESSON.phrases, from Lesson 8).
 const phrase = w => { const x = LESSON.phrases?.[w]; return x ? P('c-' + w, `<b>${x[0]}</b>`, 'plain phr') + `<p class="vi" lang="vi">${x[1]}</p>` : ''; };
 const card = ([w, i, l, e, m, t, k, two]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${slug(w)}"><div class="turn">
