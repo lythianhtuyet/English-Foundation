@@ -130,7 +130,7 @@ function soundInfo() {
 const soundBtns = () => LESSON.sounds.map((x, i) => `<button data-snd="${i}" aria-pressed="${i == st.snd}"><span class="ipa">${x.s}</span></button>`).join('');
 const guide = () => `<div class="band"><div class="stackv"><h2 id="guide">How to make the sound</h2><p>Choose a sound. Watch the mouth move, listen, and copy it. The blue arrow is the air. The yellow line is your voice.</p><div class="seg" id="sndbtns">${soundBtns()}</div><div class="cols"><div>${mouthSvg()}</div><div class="stackv" id="sndinfo">${soundInfo()}</div></div>
   <p class="quote tip"><b>Be careful.</b> ${PG.pron.tip}</p>${yt(...PG.pron.video)}</div></div>`;
-const mouthGo = () => { const x = LESSON.sounds[st.snd]; play(['x-' + x.w.toLowerCase().replace(/’/g, '')], $('#sndinfo [data-act=mouth]')); mouthPlay(x); };
+const mouthGo = () => { const x = LESSON.sounds[st.snd]; play(['x-' + x.w.toLowerCase().replace(/ /g, '-').replace(/’/g, '')], $('#sndinfo [data-act=mouth]')); mouthPlay(x); };
 // ---- Reading aloud: the page records one sentence, voice/hear.js checks every sound, aloud.js gives the colours ----
 let mic = null, busy = '', myVoice = '', micOff = navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.WebAssembly ? '' : 'Your browser cannot check your voice. Open this page in a new version of Chrome, Edge, Firefox or Safari. You can still listen and repeat.';
 const bare = w => w.replace(/[.,!?]/g, '');
@@ -226,7 +226,7 @@ async function check() {
 }
 const leave = () => { if (mic) { mic.dead = true; mic = null; } };
 V.pronunciation = () => head(PG.pron.title, PG.pron.lead)
-  + guide() + `<div class="band tint"><div class="cols"><div class="stackv"><h3>Hear the difference</h3><p>Listen to the two words. Say them after the speaker.</p><div class="pairs">${LESSON.pairs.map(([a, b]) => `<div>${P('p-' + a.toLowerCase().replace(/’/g, ''), a)}${P('p-' + b.toLowerCase().replace(/’/g, ''), b)}</div>`).join('')}</div><div class="row">${slowBtn()}</div></div>${quiz('e4')}</div></div>
+  + guide() + `<div class="band tint"><div class="cols"><div class="stackv"><h3>Hear the difference</h3><p>Listen to the two words. Say them after the speaker.</p><div class="pairs">${LESSON.pairs.map(([a, b]) => `<div>${P('p-' + a.toLowerCase().replace(/ /g, '-').replace(/’/g, ''), a)}${P('p-' + b.toLowerCase().replace(/ /g, '-').replace(/’/g, ''), b)}</div>`).join('')}</div><div class="row">${slowBtn()}</div></div>${quiz('e4')}</div></div>
   <div class="band">${quiz('e3')}</div>
   <div class="band tint"><div class="stackv"><h2>Read aloud and use</h2><p>Listen to the sentence. Then read it aloud. The page checks every sound and shows the words to practise.</p><section class="quiz" id="read">${readHtml()}</section><p class="small">Your voice stays on your device. The page does not send it or keep it. The first time, the page loads a listening tool (17 MB), so use Wi-Fi if you can. A computer checked your sounds and it can be wrong, so also ask your teacher. Read in a quiet room.</p></div></div>` + end('pronunciation');
 const machine = () => PG.machine();
