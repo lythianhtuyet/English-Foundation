@@ -193,3 +193,4 @@ textarea{min-height:220px;resize:vertical;line-height:1.6}
 .day{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:860px){.day{grid-template-columns:1fr 1fr;gap:10px}}
 .rear .phr{padding:8px 0 0}.rear .phr b{font-size:17px;line-height:1.3;color:var(--teal,#0c5057)}.rear .phr+.vi{margin-bottom:2px}.ends input{width:100%}.ends label{font-weight:700}@media(min-width:900px){.ends{grid-template-columns:1fr 1fr}}
 @media(min-width:860px){.cards.ph{grid-template-columns:repeat(3,1fr)}.cards.ph .front svg{max-width:none}}
+@media(max-width:600px){.rear .phr{gap:4px;padding-left:0;padding-right:0}.rear .phr b{font-size:14.5px;letter-spacing:-.2px;overflow-wrap:anywhere}.rear .phr>*{min-width:0}}
