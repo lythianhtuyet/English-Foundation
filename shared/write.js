@@ -25,7 +25,7 @@ const Write = (() => {
   function tip(s) {
     const x = flat(s.trim()); if (!x) return ['', ''];
     const t = /…|\.\.\./.test(x) ? 'Put your own facts in the gaps (…).' : !/^["(]?[\p{Lu}\p{N}]/u.test(x) ? 'Start with a capital letter.' : /(^|\s)i(?=['\s]|$)/.test(x) ? 'Write I with a capital letter.' : /\b(have|has)\b.*\byears?\b/i.test(x) ? 'Use am for your age: I’m … years old.'
-      : !(VERB.test(x) || W.verbs?.test(x)) ? (W.verbs ? 'Is there a verb, such as get, have, work or am?' : 'Is there a verb? Look for am, is or are.') : !/[.!?]["')]?$/.test(x) ? 'Finish with a full stop.' : '';
+      : !(VERB.test(x) || W.verbs?.test(x)) ? (W.verbs ? W.verbTip || 'Is there a verb, such as get, have, work or am?' : 'Is there a verb? Look for am, is or are.') : !/[.!?]["')]?$/.test(x) ? 'Finish with a full stop.' : '';
     return t ? [t, 'no'] : ['The start, the verb and the end look good.', 'ok'];
   }
   const tipHtml = k => { const [t, c] = tip(w().rows[k] || ''); return t ? `<span class="judge ${c}">${t}</span>` : ''; };
