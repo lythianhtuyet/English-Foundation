@@ -10,7 +10,7 @@ const Write = (() => {
 
   /* ---------- the checks that need no AI ---------- */
   function checks(k = w().task) {
-    const t = text(k), T = W.tasks[k], u = o.used(t).length, n = o.count(t), x = flat(t), sents = t.split(/[.!?]+\s*/).filter(s => s.trim());
+    const t = text(k), T = W.tasks[k], u = o.used(t).length, n = o.count(t), x = flat(t), sents = t.split(/[.!?]+["”’)]*\s*/).filter(s => s.trim());
     const l = [[`${T.min} to ${T.max} words (you have ${n})`, n >= T.min && n <= T.max], [`At least six words from this lesson (you have ${u})`, u >= 6], ...W.checks.map(([a, rx]) => [a, rx.test(x)])];
     const one = (T.points || []).some(q => /one question/.test(q));
     if (k == 'e') l.push(['A greeting and an ending', /^\s*(dear|hi|hello)\b/i.test(x) && /\b(best wishes|write soon|see you|love|all the best|yours|bye)\b/i.test(x)], [`${one ? 'A question' : 'Two questions'} for ${T.title.split(' ').pop()}`, (x.match(/\?/g) || []).length > (one ? 0 : 1)]);
