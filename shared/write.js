@@ -24,7 +24,7 @@ const Write = (() => {
   const VERB = /\b(am|is|are|was|were|live|like|love|speak|study|work|have|has|come|want|learn|call|think|know|can|lives|likes|comes)\b|'(m|re|s)\b|n't\b/i;
   function tip(s) {
     const x = flat(s.trim()); if (!x) return ['', ''];
-    const t = /…|\.\.\./.test(x) ? 'Put your own facts in the gaps (…).' : !/^["(]?[\p{Lu}\p{N}]/u.test(x) ? 'Start with a capital letter.' : /(^|\s)i(?=['\s]|$)/.test(x) ? 'Write I with a capital letter.' : /\b(have|has)\b.*\byears?\b/i.test(x) ? 'Use am for your age: I’m … years old.'
+    const t = /…|\.\.\./.test(x) ? 'Put your own facts in the gaps (…).' : !/^["(]?[\p{Lu}\p{N}]/u.test(x) ? 'Start with a capital letter.' : /(^|\s)i(?=['\s]|$)/.test(x) ? 'Write I with a capital letter.' : /\b(have|has)\s+(?:only\s+)?(?:\d+|[a-z]+(?:-[a-z]+)?)\s+years?\b(?!\s+ago)/i.test(x) ? 'Use am for your age: I’m … years old.'
       : !(VERB.test(x) || W.verbs?.test(x)) ? (W.verbs ? W.verbTip || 'Is there a verb, such as get, have, work or am?' : 'Is there a verb? Look for am, is or are.') : W.wrong?.find(w => w[0].test(x))?.[1] || (!/[.!?]["')]?$/.test(x) ? 'Finish with a full stop.' : '');
     return t ? [t, 'no'] : ['The start, the verb and the end look good.', 'ok'];
   }

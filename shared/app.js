@@ -319,7 +319,7 @@ const PAIRS = [...LESSON.words, ...LESSON.more || []].filter(([w]) => w.includes
 const inPair = w => PG.read.mark(esc(w.slice(1)).replace(/^\p{L}+/u, '<i class="mw">$&</i>'));
 // Words that belong to a match of a pattern, by their place in the text. PG.read.group finds grammar of two or more words (more peaceful than). Each word is coloured on its own, because the reading lights up one word at a time.
 const hits = (t, rx) => { const s = new Set(); if (rx) for (const m of t.matchAll(rx)) { const n = t.slice(0, m.index).split(' ').length - 1; m[0].split(' ').forEach((_, i) => s.add(n + i)); } return s; };
-const inGroup = (w, pair) => { const [, a, b, c] = w.match(/^([^\p{L}]*)(.*?)([^\p{L}’]*)$/su), x = esc(b).replace(/&#39;/g, '’'); return `${esc(a)}<i class="mb">${pair ? `<i class="mw">${x}</i>` : x.replace(WORDS, '<i class="mw">$1</i>')}</i>${esc(c)}`; };
+const inGroup = (w, pair) => { const [, a, b, c] = w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}’]*)$/su), x = esc(b).replace(/&#39;/g, '’'); return `${esc(a)}<i class="mb">${pair ? `<i class="mw">${x}</i>` : x.replace(WORDS, '<i class="mw">$1</i>')}</i>${esc(c)}`; };
 const spoken = (id, t) => { const two = hits(t, PAIR), gr = hits(t, PG.read.group); return `<span data-para="${id}">${t.split(' ').map((w, i) => `<span class="wd">${gr.has(i) ? inGroup(w, two.has(i)) : two.has(i) ? inPair(' ' + w) : marked(w)}</span>`).join(' ')}</span>`; };
 const hearText = (ids, label) => `<button class="play go" data-hear="${ids}">${label}</button>`;
 function readText(ids, b) {
