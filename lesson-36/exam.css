@@ -25,8 +25,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12p
 /* The people in the pictures: nobody is dimmed here. */
 .who-l,.who-m,.who-r{opacity:1}
 
-/* The final test: the class code, the table of levels, and no feedback while the learner is speaking. */
-.lock{border:3px solid var(--sun);border-radius:16px;background:var(--card);padding:22px;display:grid;gap:12px;max-width:640px}.lock input,#myname{max-width:340px;font-size:18px}.lock [hidden]{display:none}
+/* The final test: the table of levels, and no feedback while the learner is speaking. */
+#myname{max-width:340px;font-size:18px}
 tr.mine td{background:var(--sun);color:#12343a}
 .exam-on .answer:has(#answer-rec) :is(label,textarea,#answer-go,#answer-check){display:none}
-#myname,.lock input{color:#12343a;background:#fff}@media(max-width:600px){th,td{padding:8px 6px;font-size:15px}}
+#myname{color:#12343a;background:#fff}@media(max-width:600px){th,td{padding:8px 6px;font-size:15px}}

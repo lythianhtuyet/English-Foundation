@@ -1,15 +1,14 @@
 /* The engine of the final test, in the VSTEP.3-5 format: 35 listening and 40 reading questions, two writing tasks, three speaking parts.
    The questions are in test.js, the start of each spoken word in times.js.
-   On Claude everything is open: it is the teacher's page. On the public page (SITE) writing and speaking are in class.bin and the answers in answers.bin.
-   Both files are encrypted. The teacher's codes open them (see pack.js in the tools).
+   Everything is open. The answers to a part appear when that part is handed in. The page on Claude also has a teacher's view without a clock.
    Speaking uses the recorder and the feedback of the teaching lessons (answer.js, ears.js, heard.js, say.js, aloud.js). */
 {
 const PARTS = [['start', 'Start'], ['listening', 'Listening'], ['reading', 'Reading'], ['writing', 'Writing'], ['speaking', 'Speaking'], ['results', 'Results']];
 const VOICE = window.VOICE_AT || 'voice/', SITE = !!window.VOICE_AT;      // SITE: the public page, where Claude does not work
 const LINK = n => SITE ? `../lesson-${n}/` : 'https://claude.ai/artifact/' + TEST.links[n];
 const T = TEST, KEY = 'english-foundation-' + LESSON.id;
-const blank = () => ({ v: 1, name: '', codes: {}, log: {}, L: { mode: '', a: [], done: false, pos: 0 }, R: { mode: '', a: [], done: false }, W: { mode: '', k: 't1', text: { t1: '', t2: '' }, fb: {}, sent: {}, done: false }, S: { mode: '', done: false }, end: {}, card: 0, talks: {}, said: {}, marks: {}, slow: false });
-const OPEN = { class: !SITE, answers: !SITE }, SND = {}, CARDN = 11;      // what is open now; sounds that came out of a locked file
+const blank = () => ({ v: 1, name: '', tries: {}, log: {}, L: { mode: '', a: [], done: false, pos: 0 }, R: { mode: '', a: [], done: false }, W: { mode: '', k: 't1', text: { t1: '', t2: '' }, fb: {}, sent: {}, done: false }, S: { mode: '', done: false }, end: {}, card: 0, talks: {}, said: {}, marks: {}, slow: false });
+const CARDN = 11;
 const levelOf = m => m >= 8.5 ? ['C1', 'VSTEP level 5'] : m >= 6 ? ['B2', 'VSTEP level 4'] : m >= 4 ? ['B1', 'VSTEP level 3'] : ['below B1', 'no VSTEP.3-5 level yet'];
 const stamp = () => new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 let st = blank(), ai = null;
@@ -25,7 +24,7 @@ function stop() { au.pause(); clearTimeout(gap); queue = []; btnOn?.classList.re
 function play(ids, btn, step, done) { const same = btn && btn == btnOn; stop(); if (same) return; queue = [...ids]; btnOn = btn; btn?.classList.add('on'); onStep = step || null; onDone = done || null; next(0); }
 function next(n) {
   if (!queue.length) { const f = onDone; stop(); f?.(); return; }
-  const f = queue.shift(); au.src = f.startsWith('blob:') ? f : SND[f] || 'sound/' + f + '.mp3'; au.dataset.n = n; au.playbackRate = rate(); onStep?.(n, f);
+  const f = queue.shift(); au.src = f.startsWith('blob:') ? f : 'sound/' + f + '.mp3'; au.dataset.n = n; au.playbackRate = rate(); onStep?.(n, f);
   au.play().catch(e => { if (e.name != 'AbortError') { stop(); deckStop(); toast('The sound did not play. Press the button again.'); } });
 }
 const rate = () => st.slow && !(st.L.mode == 'test' && !st.L.done && here() == 'listening') ? .75 : 1;
@@ -58,8 +57,8 @@ function showEv(k, i) {
 const right = k => T[k].q.filter((x, i) => st[k].a[i] == x.a).length, given = k => T[k].q.filter((_, i) => st[k].a[i] != null).length, ten = k => half(right(k) / T[k].q.length * 10);
 function item(k, i) {
   const x = T[k].q[i], v = st[k].a[i], done = st[k].done;
-  return `<li id="${k}${i}" value="${i + 1}"><fieldset><legend>${i + 1}. ${x.q}</legend>${x.o.map((o, j) => `<button data-pick="${k}:${i}:${j}" aria-pressed="${v == j}" class="${done && OPEN.answers ? j == x.a ? 'ok' : v == j ? 'no' : '' : ''}" ${done ? 'disabled' : ''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}
-  ${done && OPEN.answers ? `<p class="fb ${v == x.a ? 'ok' : 'no'}">${v == x.a ? 'Correct.' : `${v == null ? 'No answer. ' : ''}The answer is ${'ABCD'[x.a]}.`} ${x.why}</p><div class="row"><button class="mini" data-ev="${k}:${i}">Show me the words in the text</button><span class="small">${T.kinds[x.k]}</span></div>` : ''}</fieldset></li>`;
+  return `<li id="${k}${i}" value="${i + 1}"><fieldset><legend>${i + 1}. ${x.q}</legend>${x.o.map((o, j) => `<button data-pick="${k}:${i}:${j}" aria-pressed="${v == j}" class="${done ? j == x.a ? 'ok' : v == j ? 'no' : '' : ''}" ${done ? 'disabled' : ''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}
+  ${done ? `<p class="fb ${v == x.a ? 'ok' : 'no'}">${v == x.a ? 'Correct.' : `${v == null ? 'No answer. ' : ''}The answer is ${'ABCD'[x.a]}.`} ${x.why}</p><div class="row"><button class="mini" data-ev="${k}:${i}">Show me the words in the text</button><span class="small">${T.kinds[x.k]}</span></div>` : ''}</fieldset></li>`;
 }
 const list = (k, a, b) => `<ol class="exam">${T[k].q.slice(a, b).map((_, i) => item(k, a + i)).join('')}</ol>`;
 const answered = k => `<span class="small" data-n="${k}">${given(k)} of ${T[k].q.length} answered</span>`;
@@ -68,7 +67,7 @@ const score = k => `<div class="total" id="score-${k}" tabindex="-1"><span>Your 
 const modes = (k, test, prac) => SITE ? `<div class="modes"><div><h3>Are you ready?</h3><p>${test}</p>${k == 'L' ? P('n-1', 'Check my sound') : ''}<button class="go" data-mode="${k}:test">Start the test</button></div></div>` : `<div class="modes"><div><h3>Test mode</h3><p>${test}</p><button class="go" data-mode="${k}:test">Start the test</button></div><div><h3>Teacher’s view</h3><p>${prac}</p><button data-mode="${k}:practice">Open without a clock</button></div></div>`;
 const tips = (l, open) => !l.length ? '' : `<details class="quote tip" ${open ? 'open' : ''}><summary>How to do this part</summary><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
 const head = (t, p, more = '') => `<div class="band"><div class="stackv"><h1>${t}</h1><p>${p}</p>${more}</div></div>`;
-const again = k => OPEN.answers ? `<div class="row"><button data-again="${k}">Do it again</button></div>` : '', shut = k => `<p class="fb tip">Your answers are handed in. Your teacher has the code for the right answers. Put it in on the <a href="#results" style="text-decoration:underline">Results</a> page when your teacher gives it to you.</p>`;
+const again = k => `<div class="row"><button data-again="${k}">Do it again</button></div>`;
 function submit(k) { st[k].done = true; st.log[k + '2'] = stamp(); delete st.end[k]; deckStop(); stop(); save(); show(false); const e = $('#score-' + k); e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'center' }); }
 
 /* ---------- the clock ---------- */
@@ -90,28 +89,13 @@ V.start = () => `<div class="hero">${hero()}</div><div class="band hello"><div c
   <div class="stackv"><h3>Your work so far</h3><ul>${PARTS.slice(1, 5).map(([k, n]) => `<li>${n}: ${did(k) ? 'done' : 'not finished'}</li>`).join('')}</ul><p class="small">Your work stays in this browser, on this device. Use the same device until you have sent your results.</p><div class="row"><button class="ghost" data-act="clear">Clear my work</button></div></div></div></div>
   <div class="band"><div class="stackv"><h2>The test</h2>${table}</div></div>
   <div class="band tint"><div class="cols"><div class="stackv"><h2>At home, before the lesson</h2><ul><li>Do Listening and Reading on two different days if you like. Do each one without a break.</li><li>Use a computer or a tablet if you can. Put on a headset for Listening.</li><li>Work alone, with no dictionary and no translation app. The result can only help you if it is really yours.</li><li>Then open Results, copy them and send them to your teacher.</li></ul></div>
-  <div class="stackv"><h2>In class: 90 minutes</h2><ul><li>5 minutes: open the page and put in the class code.</li><li>60 minutes: Writing. Take about 20 minutes for Task 1 and 40 for Task 2.</li><li>5 minutes: check your headset and microphone.</li><li>12 minutes: Speaking. Everybody works alone and records the answers.</li><li>8 minutes: save your texts and recordings, and send them to your teacher.</li></ul></div></div></div>
+  <div class="stackv"><h2>In class: 90 minutes</h2><ul><li>5 minutes: open the page and wait for your teacher.</li><li>60 minutes: Writing. Take about 20 minutes for Task 1 and 40 for Task 2.</li><li>5 minutes: check your headset and microphone.</li><li>12 minutes: Speaking. Everybody works alone and records the answers.</li><li>8 minutes: save your texts and recordings, and send them to your teacher.</li></ul></div></div></div>
   <div class="band"><div class="stackv"><h2>What your score means</h2><p>Each skill has a mark from 0 to 10. The average of the four marks gives the level.</p>${levels()}<p class="small">${HONEST}</p></div></div>` + end('start');
 const HONEST = 'This is a practice test, and your level here is an estimate. VSTEP does not publish how it changes the number of right answers into a mark, so this page simply uses ten points for all answers right. The questions were not tried out on a large group first, as they are for a real test.';
 const levels = (a = null) => `<div class="tw"><table><thead><tr><th>Average</th><th>VSTEP</th><th>CEFR</th></tr></thead><tbody>${[[8.5, 10, 'Level 5', 'C1'], [6, 8, 'Level 4', 'B2'], [4, 5.5, 'Level 3', 'B1'], [0, 3.5, 'no level', 'below B1']].map(([x, y, v, c]) => `<tr ${a != null && a >= x && a <= y ? 'class="mine"' : ''}><td><b>${x} to ${y}</b></td><td>${v}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>`;
 
-/* ---------- the two locked files of the public page ---------- */
-const tidyCode = c => String(c).toLowerCase().replace(/[^a-z0-9]/g, '');
-async function unlock(kind, code) {
-  const r = await fetch(kind + '.bin'); if (!r.ok) throw Error('file'); const b = new Uint8Array(await r.arrayBuffer()), base = await crypto.subtle.importKey('raw', new TextEncoder().encode(tidyCode(code)), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(0, 16), iterations: 300000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, key, b.slice(28))));
-  for (const k in d.sounds) SND[k] = URL.createObjectURL(new Blob([Uint8Array.from(atob(d.sounds[k]), c => c.charCodeAt(0))], { type: 'audio/mpeg' }));
-  if (kind == 'class') { T.W.tasks = d.tasks; T.S = d.S; OPEN.class = true; asks(); } else { T.more = d; OPEN.answers = true; }
-  if (T.more) { for (const k of ['L', 'R']) T[k].q.forEach((x, i) => Object.assign(x, T.more[k][i])); T.L.clips = T.more.clips; T.L.who = T.more.who; if (OPEN.class) { for (const k in T.more.W) T.W.tasks[k].model = T.more.W[k]; T.S.cards.forEach((c, i) => { c[3] = T.more.S[i]; }); } }
-}
 function asks() { LESSON.ask = T.S.cards.map(c => [!c[2] ? c[0] : `${c[2].title}. ${c[2].kind == 'choice' ? 'Three solutions: ' : 'Talk about this topic. You can use these ideas: '}${c[2].ideas.join('; ')}.${c[2].kind == 'choice' ? ' Which solution is the best, and why? Say why the other two are not so good.' : ''}`, c[1]]); }
 const spoke = () => { const has = new Set(Answer.tapes().map(x => x[0])); return Array.from({ length: CARDN }, (_, i) => st.said[i] || has.has(i) || !!st.talks[i]?.text).filter(Boolean).length; };
-const lockBox = (kind, title, text) => `<form class="lock" data-lock="${kind}"><h3>${title}</h3><p>${text}</p><label for="code-${kind}">${kind == 'class' ? 'Class code' : 'Code for the answers'}</label><div class="row"><input type="text" id="code-${kind}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" type="submit">Open</button></div><p class="fb no" role="status" hidden></p></form>`;
-main.addEventListener('submit', async e => {
-  const f = e.target.closest('[data-lock]'); if (!f) return; e.preventDefault(); const k = f.dataset.lock, c = f.querySelector('input').value, m = f.querySelector('[role=status]'), b = f.querySelector('button'); b.disabled = true; m.hidden = true;
-  try { await unlock(k, c); st.codes[k] = tidyCode(c); save(); show(); toast(k == 'class' ? 'Open. Wait for your teacher before you start.' : 'The answers are open. Look at Listening and Reading again.'); } catch (x) { m.textContent = x.message == 'file' || x instanceof TypeError ? 'The page could not load this part. Check your internet and try again.' : 'This code does not work. Check every letter and number.'; m.hidden = false; b.disabled = false; }
-});
 
 /* ---------- Listening ---------- */
 const lines = c => T.L.clips[c][1].map((_, j) => `l-${c + 1}-${j + 1}`);
@@ -142,21 +126,21 @@ function step(scroll) {
 const PICS = T.L.pics;
 const script = c => `<div class="stackv"><div class="row"><h3>${T.L.clips[c][0]}</h3><button class="play" data-read="${lines(c)}">Listen and read</button>${slowBtn()}</div><div>${T.L.clips[c][1].map(([w, t], j) => `<div class="lnx"><button class="play" data-read="l-${c + 1}-${j + 1}" aria-label="Play line ${j + 1}"></button><p><b>${T.L.who[w] || w}:</b> ${spoken(`l-${c + 1}-${j + 1}`, t)}</p></div>`).join('')}</div></div>`;
 V.listening = () => {
-  const s = st.L, prac = s.mode == 'practice', pl = c => prac && !s.done ? `<div class="row"><button class="play go" data-play="${lines(c)}">Play</button>${slowBtn()}</div>` : ''; let h = head('Listening', 'Three parts, 35 questions, about 40 minutes. You hear everything only once. Every question has four choices and one right answer.', s.done ? score('L') + (OPEN.answers ? again('L') : shut('L')) : '');
+  const s = st.L, prac = s.mode == 'practice', pl = c => prac && !s.done ? `<div class="row"><button class="play go" data-play="${lines(c)}">Play</button>${slowBtn()}</div>` : ''; let h = head('Listening', 'Three parts, 35 questions, about 40 minutes. You hear everything only once. Every question has four choices and one right answer.', s.done ? score('L') + again('L') : '');
   if (!s.mode) return h + `<div class="band tint">${modes('L', 'Find a quiet place, put on your headset and take 40 minutes. The recording plays once, from start to end. It has pauses to read the questions and to answer, and five minutes at the end to check.', 'See all the questions and play each text yourself.')}</div>` + end('listening');
   if (s.mode == 'test' && !s.done) h += `<div class="band" style="padding-block:0;position:sticky;top:60px;z-index:4"><div id="deck">${deckHtml()}</div></div>`;
   T.L.parts.forEach((p, i) => {
     const groups = [...new Set(T.L.q.slice(...p.q).map(x => x.clip))];
-    h += `<div class="band ${i % 2 ? '' : 'tint'} part" id="part${i}"><div class="stackv"><h2>${p.name}. ${p.title}</h2><p>${p.say}</p>${s.done ? '' : tips(p.tip, prac)}</div>${groups.map(c => { const a = T.L.q.findIndex(x => x.clip == c), b = T.L.q.findLastIndex(x => x.clip == c) + 1; return `<div class="stackv" style="margin-top:28px">${PICS[c] ? `<div class="scene" style="max-width:640px">${SCENE[PICS[c]]()}</div>` : ''}${pl(c)}${list('L', a, b)}${s.done && OPEN.answers ? script(c) : ''}</div>`; }).join('')}</div>`;
+    h += `<div class="band ${i % 2 ? '' : 'tint'} part" id="part${i}"><div class="stackv"><h2>${p.name}. ${p.title}</h2><p>${p.say}</p>${s.done ? '' : tips(p.tip, prac)}</div>${groups.map(c => { const a = T.L.q.findIndex(x => x.clip == c), b = T.L.q.findLastIndex(x => x.clip == c) + 1; return `<div class="stackv" style="margin-top:28px">${PICS[c] ? `<div class="scene" style="max-width:640px">${SCENE[PICS[c]]()}</div>` : ''}${pl(c)}${list('L', a, b)}${s.done ? script(c) : ''}</div>`; }).join('')}</div>`;
   });
   return h + `<div class="band">${handIn('L')}${s.done ? '<a href="#reading"><button class="go" tabindex="-1">Go to Reading</button></a>' : ''}</div>` + end('listening');
 };
 
 /* ---------- Reading ---------- */
 V.reading = () => {
-  const s = st.R; let h = head('Reading', `Four passages, 40 questions, ${T.R.minutes} minutes. Choose the best answer, A, B, C or D.`, s.done ? score('R') + (OPEN.answers ? again('R') : shut('R')) : '');
+  const s = st.R; let h = head('Reading', `Four passages, 40 questions, ${T.R.minutes} minutes. Choose the best answer, A, B, C or D.`, s.done ? score('R') + again('R') : '');
   if (!s.mode) return h + `<div class="band tint">${modes('R', `The clock starts now and stops after ${T.R.minutes} minutes. Then the page hands in your answers.`, 'See the four passages and all the questions.')}</div>` + end('reading');
-  T.R.parts.forEach((p, i) => { h += `<div class="band ${i % 2 ? '' : 'tint'} part"><div class="paper"><article class="sheet"><h2>${p.name}</h2><div class="scene">${SCENE[p.scene]()}</div>${s.done && OPEN.answers ? `<div class="row"><button class="play go" data-read="${p.text.map((_, j) => `r-${i + 1}-${j + 1}`)}">Listen to the text</button>${slowBtn()}</div>` : ''}<div class="text">${p.text.map((t, j) => `<p><span class="pn" aria-label="Paragraph ${j + 1}">${j + 1}</span>${spoken(`r-${i + 1}-${j + 1}`, t)}</p>`).join('')}</div></article><div>${list('R', ...p.q)}</div></div></div>`; });
+  T.R.parts.forEach((p, i) => { h += `<div class="band ${i % 2 ? '' : 'tint'} part"><div class="paper"><article class="sheet"><h2>${p.name}</h2><div class="scene">${SCENE[p.scene]()}</div>${s.done ? `<div class="row"><button class="play go" data-read="${p.text.map((_, j) => `r-${i + 1}-${j + 1}`)}">Listen to the text</button>${slowBtn()}</div>` : ''}<div class="text">${p.text.map((t, j) => `<p><span class="pn" aria-label="Paragraph ${j + 1}">${j + 1}</span>${spoken(`r-${i + 1}-${j + 1}`, t)}</p>`).join('')}</div></article><div>${list('R', ...p.q)}</div></div></div>`; });
   return h + `<div class="band">${handIn('R')}${s.done ? '<a href="#writing"><button class="go" tabindex="-1">Go to Writing</button></a>' : ''}</div>` + end('reading');
 };
 
@@ -242,9 +226,8 @@ function wbody() {
   ${test ? '' : `<div class="wide" id="wreport"><section class="stackv">${report()}</section><aside class="stackv" id="wside">${side()}</aside></div>`}`;
 }
 function wdraw(f) { const e = $('#wbody'); if (!e) return; e.innerHTML = wbody(); if (f) { const x = document.getElementById(f); x?.focus({ preventScroll: true }); x?.scrollIntoView({ block: f == 'wfb' || f == 'wown' ? 'start' : 'center' }); } }
-V.writing = () => { const h = head('Writing', `Two tasks, ${T.W.minutes} minutes, in class. Task 2 counts twice as much as Task 1.`, OPEN.class && st.W.mode && !SITE ? `<div class="row">${change('W')}</div>` : '');
-  if (!OPEN.class) return h + `<div class="band tint">${lockBox('class', 'You do this part in class', 'Your teacher gives you the class code at the start of the lesson.')}</div>` + end('writing');
-  return h + (st.W.mode ? `<div class="band tint"><div class="stackv" id="wbody">${wbody()}</div></div>` : `<div class="band tint">${modes('W', `The clock starts now: ${T.W.minutes} minutes for the two tasks. Take about 20 minutes for Task 1 and 40 minutes for Task 2.`, 'See the two tasks, one good answer for each, and get feedback on a text. You can also paste a student’s text here to get bands and comments.')}</div>`) + end('writing'); };
+V.writing = () => { const h = head('Writing', `Two tasks, ${T.W.minutes} minutes, in class. Task 2 counts twice as much as Task 1.`, st.W.mode && !SITE ? `<div class="row">${change('W')}</div>` : '');
+  return h + (st.W.mode ? `<div class="band tint"><div class="stackv" id="wbody">${wbody()}</div></div>` : `<div class="band tint">${modes('W', `You do this part in class. Wait for your teacher before you start. The clock starts when you press the button: ${T.W.minutes} minutes for the two tasks. Take about 20 minutes for Task 1 and 40 minutes for Task 2.`, 'See the two tasks, one good answer for each, and get feedback on a text. You can also paste a student’s text here to get bands and comments.')}</div>`) + end('writing'); };
 
 /* ---------- Speaking ---------- */
 let prep = 0, ptm = 0, lead = 0; const quiet = () => st.S.mode == 'test' && !st.S.done;      // quiet: during the test the page gives no feedback
@@ -260,9 +243,8 @@ function speak() {
   <div class="row"><button class="go" data-act="cnext">${i < CARDN - 1 ? 'Next card' : quiet() ? 'Finish the speaking test' : 'See my results'}</button><span class="small" id="said-n">${spoke()} of ${CARDN} answered</span></div>`;
 }
 const change = k => `<button data-again="${k}">Change the mode</button>`;
-V.speaking = () => { const h = head('Speaking', 'Three parts, 12 minutes, in class. The examiner asks, and you record your answers.', OPEN.class && st.S.mode ? `<div class="row">${quiet() ? '<button class="go" data-act="spend">Finish the speaking test</button>' : `<button class="go" data-act="tape">Save my recordings</button>${SITE ? '' : change('S')}`}</div>` : '');
-  if (!OPEN.class) return h + `<div class="band tint">${lockBox('class', 'You do this part in class', 'Your teacher gives you the class code at the start of the lesson.')}</div>` + end('speaking');
-  if (!st.S.mode) return h + `<div class="band tint">${modes('S', 'Put on your headset. You need a microphone. The clock starts now: 12 minutes for eleven cards. You hear each question. Press Record, speak, and go to the next card.', 'See all the cards, hear a good answer for each, and get feedback after an answer.')}</div>` + end('speaking');
+V.speaking = () => { const h = head('Speaking', 'Three parts, 12 minutes, in class. The examiner asks, and you record your answers.', st.S.mode ? `<div class="row">${quiet() ? '<button class="go" data-act="spend">Finish the speaking test</button>' : `<button class="go" data-act="tape">Save my recordings</button>${SITE ? '' : change('S')}`}</div>` : '');
+  if (!st.S.mode) return h + `<div class="band tint">${modes('S', 'You do this part in class. Wait for your teacher before you start. Put on your headset. You need a microphone. The clock starts when you press the button: 12 minutes for eleven cards. You hear each question. Press Record, speak, and go to the next card.', 'See all the cards, hear a good answer for each, and get feedback after an answer.')}</div>` + end('speaking');
   return h + `<div class="band tint">${st.S.done ? '<p class="fb ok" style="margin-bottom:18px">You have finished. Press “Save my recordings” before you close or reload the page: the recordings are not kept. Then send the file to your teacher.</p>' : ''}<div class="cols"><section class="quiz ${quiet() ? 'exam-on' : ''}" id="speak">${speak()}</section><div class="stackv"><h3>The three parts</h3><ul>${T.S.parts.map(p => `<li><b>${p.name}:</b> ${p.title}</li>`).join('')}</ul><div id="stip">${tips(T.S.parts[partOf(st.card)].tip, 1)}</div><div class="stackv" id="profile">${quiet() ? '' : Answer.profile()}</div><p class="small">${SITE ? 'Your browser writes down your words. Some browsers send your voice to their own speech service for this.' : 'Your words go to Claude for feedback and use your own Claude account.'} The page checks your sounds on your own device. You don’t have to give real personal details.</p></div></div></div>` + end('speaking'); };
 // One sound file with all the answers, in the order of the cards, with a short pause between them.
 async function tape() {
@@ -283,7 +265,7 @@ const spk = () => { const l = Object.values(st.talks).map(t => t.fb).filter(f =>
 const wri = () => { const { t1, t2 } = st.W.fb; return t1 && t2 ? half((mean(t1) + 2 * mean(t2)) / 3) : null; };
 const own = k => { const v = parseFloat(String(st.marks[k] ?? '').replace(',', '.')); return v >= 0 && v <= 10 ? v : null; };
 const marks7 = () => ({ Listening: st.L.done ? ten('L') : null, Reading: st.R.done ? ten('R') : null, Writing: own('W') ?? wri(), Speaking: own('S') ?? spk() });
-const did = k => k == 'listening' ? st.L.done : k == 'reading' ? st.R.done : k == 'writing' ? st.W.done || !!(st.W.sent.t1 && st.W.sent.t2) : k == 'speaking' ? st.S.done || OPEN.class && spoke() == CARDN : false;
+const did = k => k == 'listening' ? st.L.done : k == 'reading' ? st.R.done : k == 'writing' ? st.W.done || !!(st.W.sent.t1 && st.W.sent.t2) : k == 'speaking' ? st.S.done || spoke() == CARDN : false;
 const avg = m => { const v = Object.values(m); return v.every(x => x != null) ? half(v.reduce((a, b) => a + b, 0) / 4) : null; };
 function weak() {
   const m = {}; for (const k of ['L', 'R']) if (st[k].done) T[k].q.forEach((x, i) => { if (st[k].a[i] != x.a) (m[x.L] ||= []).push(`${k == 'L' ? 'Listening' : 'Reading'} ${i + 1}`); });
@@ -295,13 +277,12 @@ V.results = () => {
   const m = marks7(), a = avg(m), w = weak(), K = kinds(), box = { Listening: st.L.done ? `${right('L')} of ${T.L.q.length} correct` : '<a href="#listening">Do the listening test</a>', Reading: st.R.done ? `${right('R')} of ${T.R.q.length} correct` : '<a href="#reading">Do the reading test</a>', Writing: own('W') != null ? 'The teacher’s mark' : wri() != null ? 'From the feedback. Task 2 counts twice' : SITE ? 'Your teacher gives this mark' : 'Get feedback on the two tasks', Speaking: own('S') != null ? 'The teacher’s mark' : spk() != null ? 'From the feedback on your answers' : SITE ? 'Your teacher gives this mark' : 'Get feedback on three answers or more' };
   return head('Results', 'All four skills have the same weight, as in VSTEP.') + `<div class="band tint"><div class="stackv"><div class="scores">${Object.entries(m).map(([k, v]) => `<div><h3>${k}</h3><strong>${v == null ? '–' : v}<span class="small"> /10</span></strong>${v == null ? '' : `<b>about ${levelOf(v)[0]}</b>`}<p class="small">${box[k]}</p>${k == 'Writing' || k == 'Speaking' ? `<label class="small" for="mk-${k[0]}">Teacher’s mark (0 to 10)</label><input type="text" inputmode="decimal" id="mk-${k[0]}" data-mark="${k[0]}" value="${safe(st.marks[k[0]] ?? '')}">` : ''}</div>`).join('')}</div>
   <div class="total" id="total7">${total7(a)}</div><div id="say7" class="stackv">${say7(a)}</div><p class="small">${HONEST}</p><label for="myname">Your name</label><input type="text" id="myname" maxlength="60" autocomplete="off" value="${safe(st.name)}"><div class="row"><button class="go" data-act="copyres">Copy my results for my teacher</button></div></div></div>
-  ${OPEN.answers ? '' : `<div class="band">${lockBox('answers', 'See the right answers', 'When everybody has handed in the test, your teacher gives you a second code. Then you see every answer with the reason, the audio scripts and good answers for writing and speaking.')}</div>`}
-  <div class="band ${OPEN.answers ? '' : 'tint'}"><div class="cols"><div class="stackv"><h2>Study these lessons again</h2>${w.length ? `<ul class="again7">${w.slice(0, 6).map(([n, l]) => `<li style="background:var(--panel)"><a href="${LINK(n)}" target="_blank" rel="noopener">Lesson ${n}: ${T.lessons[n]}</a>${OPEN.answers ? `<span class="small">Because of: ${[...new Set(l)].join(', ')}</span>` : ''}</li>`).join('')}</ul>` : `<p>${st.L.done || st.R.done ? 'You made no mistakes. Well done!' : 'Do the tests first. Then this list shows the lessons that can help you.'}</p>`}</div>
+  <div class="band"><div class="cols"><div class="stackv"><h2>Study these lessons again</h2>${w.length ? `<ul class="again7">${w.slice(0, 6).map(([n, l]) => `<li style="background:var(--panel)"><a href="${LINK(n)}" target="_blank" rel="noopener">Lesson ${n}: ${T.lessons[n]}</a><span class="small">Because of: ${[...new Set(l)].join(', ')}</span></li>`).join('')}</ul>` : `<p>${st.L.done || st.R.done ? 'You made no mistakes. Well done!' : 'Do the tests first. Then this list shows the lessons that can help you.'}</p>`}</div>
   <div class="stackv"><h2>Kinds of questions</h2>${K.length ? `<ul class="again7">${K.map(([n, x, y, k]) => `<li style="background:var(--panel)"><b>${n}: ${x} of ${y}</b><div class="gauge" style="background:var(--card)"><i class="${x / y >= .7 ? 'ok' : ''}" style="width:${x / y * 100}%"></i></div>${x / y < .7 ? `<span>${HOW[k]}</span>` : ''}</li>`).join('')}</ul>` : '<p>Do the listening or the reading test first.</p>'}</div></div></div>` + end('results');
 };
 const total7 = a => `<span>Average</span><b>${a == null ? 'Finish all four skills' : a + '/10'}</b>${a == null ? '' : `<b class="lv2">${levelOf(a)[0]}</b>`}`;
 const say7 = a => a == null ? '<p>When all four marks are here, you see your level.</p>' : `<p><b>Your level in this test: ${levelOf(a)[0]} (${levelOf(a)[1]}).</b> ${a >= 8.5 ? 'Excellent. You can take the real test with confidence.' : a >= 6 ? 'Very good. You have reached more than the goal of this course.' : a >= 4 ? 'Well done. This is the goal of the course. Study the lessons below, then start a VSTEP course.' : 'You are on the way. Study the lessons below, one each week, and do the reviews again before you take the real test.'}</p>${levels(a)}`;
-const resText = () => { const m = marks7(), when = (k, n) => st.log[k + '2'] ? `\n  ${n} started ${st.log[k + '1'] || '?'}, finished ${st.log[k + '2']}` : '', a = avg(m); return `English Foundation, Lesson ${T.n}: Final test\nName: ${st.name.trim() || '(no name)'}\n${Object.entries(m).map(([k, v]) => `${k}: ${v == null ? 'no mark yet' : `${v}/10, about ${levelOf(v)[0]}`}${v != null && (k == 'Listening' || k == 'Reading') ? ` (${right(k[0])}/${T[k[0]].q.length})` : ''}${when(k[0], k)}`).join('\n')}\nAverage: ${a == null ? 'not finished' : `${a}/10, ${levelOf(a)[0]}`}\nStudy again: ${weak().slice(0, 6).map(([n]) => 'Lesson ' + n).join(', ') || 'nothing'}`; };
+const resText = () => { const m = marks7(), when = (k, n) => st.log[k + '2'] ? `\n  ${n} started ${st.log[k + '1'] || '?'}, finished ${st.log[k + '2']}${st.tries[k] ? `, try number ${st.tries[k]}` : ''}` : '', a = avg(m); return `English Foundation, Lesson ${T.n}: Final test\nName: ${st.name.trim() || '(no name)'}\n${Object.entries(m).map(([k, v]) => `${k}: ${v == null ? 'no mark yet' : `${v}/10, about ${levelOf(v)[0]}`}${v != null && (k == 'Listening' || k == 'Reading') ? ` (${right(k[0])}/${T[k[0]].q.length})` : ''}${when(k[0], k)}`).join('\n')}\nAverage: ${a == null ? 'not finished' : `${a}/10, ${levelOf(a)[0]}`}\nStudy again: ${weak().slice(0, 6).map(([n]) => 'Lesson ' + n).join(', ') || 'nothing'}`; };
 const twoTexts = () => `Name: ${st.name.trim() || '(no name)'}\nFinal test, Writing\n\nTASK 1 (${count(txt7('t1'))} words)\n${txt7('t1').trim()}\n\nTASK 2 (${count(txt7('t2'))} words)\n${txt7('t2').trim()}`;
 
 /* ---------- page ---------- */
@@ -328,7 +309,7 @@ main.addEventListener('click', e => {
   else if (d.ev) { const [k, i] = d.ev.split(':'); showEv(k, +i); }
   else if (d.hand) { const k = d.hand, miss = T[k].q.length - given(k); if (miss && !d.sure) { d.sure = 1; b.textContent = `${miss} without an answer. Press again to hand in`; $('#' + k + T[k].q.findIndex((_, i) => st[k].a[i] == null)); return; } submit(k); }
   else if (d.mode) { const [k, m] = d.mode.split(':'); st[k].mode = m; st.log[k + '1'] = stamp(); if (m == 'test' && LEN[k]) { st.end = { [k]: Date.now() + LEN[k] * 1000 }; } save(); show(false); (k == 'L' && m == 'test' ? $('#deck') : k == 'W' ? $('#wbody') : k == 'S' ? $('#speak') : $('.exam')).scrollIntoView({ block: 'start' }); if (k == 'L') scrollTo(0, 0); if (k == 'S') cardGo(0); }
-  else if (d.again) { const k = d.again; if (k == 'W' || k == 'S') { st[k].mode = ''; st[k].done = false; } else st[k] = { mode: '', a: [], done: false, pos: 0 }; delete st.end[k]; save(); show(); }
+  else if (d.again) { const k = d.again; if (k == 'W' || k == 'S') { st[k].mode = ''; st[k].done = false; } else { st[k] = { mode: '', a: [], done: false, pos: 0 }; st.tries[k] = (st.tries[k] || 1) + 1; } delete st.end[k]; save(); show(); }
   else if (d.task) { if (busy) { busy.ctl.abort(); busy = null; } st.W.k = d.task; note = ''; save(); wdraw(); $('#wbody').scrollIntoView({ block: 'start' }); }
   else if (d.card) cardGo(+d.card);
   else if (d.jump) $('#' + d.jump).scrollIntoView({ behavior: 'smooth' });
@@ -355,8 +336,7 @@ const ipaOf = w => `<span class="ipa snds">/${w.snd.map(g => `<i class="s-${g.c}
 function sndTips(w) { const lost = w.snd.filter(g => g.c == 'lost'), near = w.snd.filter(g => g.c == 'near'), out = []; for (const g of lost) out.push(g.as ? `${slash(g)} sounded like /${g.as}/.` : `The page did not hear ${slash(g)}${g == w.snd.at(-1) ? ' at the end' : ''}.`); for (const g of near) out.push(g.as ? `${slash(g)} sounded like /${g.as}/.` : `${slash(g)} was not very clear.`); return `<li><div class="row"><b class="pw">${w.show.replace(/[.,!?]/g, '')}</b>${ipaOf(w)}</div><p>${out.join(' ')}</p></li>`; }
 const boot = async d => {
   let s = d && d.v ? d : null; if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} st = Object.assign(blank(), s || {});
-  for (const k of ['class', 'answers']) if (SITE && st.codes[k]) try { await unlock(k, st.codes[k]); } catch (e) {}
-  if (OPEN.class) asks();
+  asks();
   Chat.init({ get: () => ({ log: [], hints: [], words: [] }), save() {}, hush: stop, slow: () => st.slow });
   Answer.init({ state: () => st, save, nav, hush: stop, play, tips: sndTips, clean, getEar, marks() { document.querySelectorAll('[data-card]').forEach(b => b.classList.toggle('ok', !!st.said[b.dataset.card])); const n = $('#said-n'); if (n) n.textContent = spoke() + ` of ${CARDN} answered`; } });
   Ears.ready('sample', x => { ai = x; }); show(false);
