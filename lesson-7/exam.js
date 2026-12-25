@@ -6,7 +6,7 @@ const PARTS = [['start', 'Start'], ['review', 'Review'], ['listening', 'Listenin
 const VOICE = window.VOICE_AT || 'voice/', SITE = !!window.VOICE_AT;      // SITE: the public page, where Claude does not work
 const LINK = n => SITE ? `../lesson-${n}/` : 'https://claude.ai/artifact/' + ['', 'KioZWUQsQJaoZBvewWXRCJ', 'HHrw9rfUo6xsd8JjUeMrWP', 'Dw1BBCBu2aqSSwMpRhmBuK', 'MZs8tcVC6PYnPjUwvALfTt', '2Vp125tdZuzy2DtQiUwcLP', 'SMdKFAfaFtBDRTXh5gunzu'][n];
 const T = TEST, KEY = 'english-foundation-' + LESSON.id;
-const blank = () => ({ v: 1, lv: 1, flip: {}, quick: { i: 0, r: [] }, L: { mode: '', a: [], done: false, pos: 0 }, R: { mode: '', a: [], done: false }, W: { mode: '', k: 't1', text: { t1: '', t2: '' }, fb: {}, sent: {} }, end: {}, card: 0, talks: {}, said: {}, marks: {}, slow: false });
+const blank = () => ({ v: 1, lv: 1, flip: {}, quick: { i: 0, r: [] }, L: { mode: '', a: [], done: false, pos: 0 }, R: { mode: '', a: [], done: false }, W: { mode: '', k: 't1', text: { t1: '', t2: '' }, fb: {}, sent: {} }, S: { mode: '' }, end: {}, card: 0, talks: {}, said: {}, marks: {}, slow: false });
 let st = blank(), ai = null;
 const $ = s => document.querySelector(s), main = $('#main'), save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const { safe, badge, level, line, str, OFF, SORRY, TOP } = Answer.kit;
@@ -66,11 +66,13 @@ const head = (t, p, more = '') => `<div class="band"><div class="stackv"><h1>${t
 function submit(k) { st[k].done = true; delete st.end[k]; deckStop(); stop(); save(); show(false); const e = $('#score-' + k); e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'center' }); }
 
 /* ---------- the clock ---------- */
-const LEN = { R: T.R.minutes * 60, W: T.W.minutes * 60 }, NAME = { R: 'Reading', W: 'Writing' };
+const LEN = { R: T.R.minutes * 60, W: T.W.minutes * 60, S: 12 * 60 }, NAME = { R: 'Reading', W: 'Writing', S: 'Speaking' }; let live = 0;
 setInterval(() => {
-  const c = $('#clock'), k = Object.keys(st.end)[0]; if (!k) { c.hidden = true; return; } const s = Math.max(0, (st.end[k] - Date.now()) / 1000); c.hidden = false; c.classList.toggle('low', s < 180); c.innerHTML = `<span>${NAME[k]}</span><span>${mmss(s)}</span>`;
+  // While the learner records an answer, the clock next to the button shows the time that is left of the one minute.
+  const rec = $('#answer-rec.live'); live = rec ? live || Date.now() : 0; const rl = $('#recleft'); if (rl) rl.textContent = rec ? mmss(Math.max(0, 60 - (Date.now() - live) / 1000)) + ' left for this answer' : '';
+  const c = $('#clock'), k = Object.keys(st.end)[0]; if (run) { c.hidden = false; c.classList.remove('low'); c.innerHTML = `<span>Listening</span><span>${mmss(listenLeft())}</span>`; return; } if (!k) { c.hidden = true; return; } const s = Math.max(0, (st.end[k] - Date.now()) / 1000); c.hidden = false; c.classList.toggle('low', s < 180); c.innerHTML = `<span>${NAME[k]}</span><span>${mmss(s)}</span>`;
   if (s > 0) return; delete st.end[k]; save(); c.hidden = true;
-  if (k == 'R') { st.R.done = true; save(); toast('Time is up. Your reading answers are handed in.'); if (here() == 'reading') submit('R'); } else toast('Time is up. In the real test, you stop writing now. Finish your sentence and send your texts.');
+  if (k == 'R') { st.R.done = true; save(); toast('Time is up. Your reading answers are handed in.'); if (here() == 'reading') submit('R'); } else if (k == 'S') { $('#spend')?.remove(); toast('Time is up. In the real test, you stop speaking now. You can still get feedback on your answers.'); } else toast('Time is up. In the real test, you stop writing now. Finish your sentence and send your texts.');
 }, 500);
 
 /* ---------- Start and Review ---------- */
@@ -81,7 +83,7 @@ V.start = () => `<div class="hero">${hero()}</div><div class="band hello"><div c
   <tr><td><b>Listening</b></td><td>3 parts, 21 questions, about 12 minutes</td><td>3 parts, 35 questions, about 40 minutes</td></tr><tr><td><b>Reading</b></td><td>2 passages, 20 questions, 25 minutes</td><td>4 passages, 40 questions, 60 minutes</td></tr>
   <tr><td><b>Writing</b></td><td>an email of 60 words or more and an essay of 80 words or more, 30 minutes</td><td>an email or letter of 120 words or more and an essay of 250 words or more, 60 minutes</td></tr><tr><td><b>Speaking</b></td><td>3 parts, 10 cards, about 12 minutes</td><td>3 parts, about 12 minutes</td></tr></tbody></table></div></div></div>
   <div class="band tint"><div class="cols"><div class="stackv"><h2>In class: 90 minutes</h2><ul><li>Do the Review tab at home, before the lesson.</li><li>5 minutes: read the rules and test your sound.</li><li>12 minutes: Listening, all together.</li><li>25 minutes: Reading.</li><li>30 minutes: Writing. Task 1 takes 12 minutes and Task 2 takes 18.</li><li>12 minutes: Speaking in pairs. One is the examiner, one is the candidate. Then change.</li><li>6 minutes: look at your results and choose two lessons to study again.</li></ul></div>
-  <div class="stackv"><h2>Two ways to do it</h2><p><b>Test mode</b> is like the exam: you hear each text once, and there is a clock. You see the answers when you hand in your work.</p><p><b>Practice mode</b> has no clock. You can listen again as many times as you like.</p><p>Is this your first VSTEP test? Try the test mode first, and then do it again in practice mode. You often learn more from the second time.</p></div></div></div>` + end('start');
+  <div class="stackv"><h2>Two ways to do it</h2><p><b>Test mode</b> is like the exam: you hear each text once, and there is a clock for each skill. You see the answers when you hand in your work.</p><p><b>Practice mode</b> has no clock. You can listen again as many times as you like. In both modes you have one minute to record each answer.</p><p>Is this your first VSTEP test? Try the test mode first, and then do it again in practice mode. You often learn more from the second time.</p></div></div></div>` + end('start');
 
 const KIND = { v: 'verb', n: 'noun', 'n pl': 'plural noun', adj: 'adjective', adv: 'adverb' };
 const card = ([w, i, l, e, m, t, k, alt, ph]) => { const b = !!st.flip[w]; return `<article class="word ${b ? 'back' : ''}" id="card-${slug(w)}"><div class="turn"><button class="side front" data-flip="${w}" aria-label="${safe(alt)} Turn the card to see the word" ${b ? 'inert' : ''}><img class="pic" src="${CARDS[slug(w)]}" alt="" width="320" height="220"><span class="cue">What is the word?</span></button>
@@ -107,6 +109,12 @@ const SEQ = (() => {
   s.push({ c: ['say-i3'], t: 'Part 3. Listen to the instructions.', p: 2 }, { g: 30, t: 'Read questions 17 to 21.', q: 16 }, { c: lines(10), t: 'The talk. Listen.', q: 16 }, { g: 40, t: 'Answer questions 17 to 21.', q: 16 }, { c: ['say-i4'], t: 'The end of the test.' }, { g: 120, t: 'Check your answers. Then hand them in.' }); return s;
 })();
 let run = false, left = 0, tm = 0;
+// The time that is left in the listening test: the pauses, and the length of every clip (the texts from times.js, the short instructions from this list).
+const SAY = { 'say-i1': 7.2, 'say-i2': 6.7, 'say-i2b': 2.5, 'say-i3': 5.3, 'say-i4': 4.4 }, secs = f => TIMES[f]?.at(-1) ?? SAY[f] ?? 1.2;
+function listenLeft() {
+  let n = 0; for (const s of SEQ.slice(st.L.pos + 1)) n += s.g || s.c.reduce((a, f) => a + secs(f) + .3, 0); const s = SEQ[st.L.pos]; if (!s) return 0; if (s.g) return n + Math.max(0, left);
+  const i = Math.max(0, s.c.findIndex(f => au.src.endsWith(`/${f}.mp3`))); return n + s.c.slice(i).reduce((a, f) => a + secs(f) + .3, 0) - Math.min(secs(s.c[i]), au.currentTime || 0);
+}
 function deckStop() { run = false; clearTimeout(tm); }
 const deckHtml = () => { const s = SEQ[st.L.pos]; return `<b>${run ? s.t : st.L.pos ? 'The recording has stopped.' : 'Are you ready?'}</b><span>${run && s.g ? mmss(left) : run ? '' : st.L.pos ? 'In the real test it never stops. Press the button to go on.' : 'Put on your headset. The recording plays once, from start to end.'}</span>${run ? '' : `<button class="go" data-act="deck">${st.L.pos ? 'Go on' : 'Play the recording'}</button>`}<div class="bar"><i style="width:${st.L.pos / SEQ.length * 100}%"></i></div>`; };
 function deck() { const e = $('#deck'); if (!e) return; e.innerHTML = deckHtml(); const q = SEQ[st.L.pos].q; document.querySelectorAll('.exam li.now').forEach(x => x.classList.remove('now')); if (run && q != null) $('#L' + q)?.classList.add('now'); }
@@ -217,7 +225,7 @@ function wbody() {
   <div class="wide" id="wreport"><section class="stackv">${report()}</section><aside class="stackv" id="wside">${side()}</aside></div>`;
 }
 function wdraw(f) { const e = $('#wbody'); if (!e) return; e.innerHTML = wbody(); if (f) { const x = document.getElementById(f); x?.focus({ preventScroll: true }); x?.scrollIntoView({ block: f == 'wfb' || f == 'wown' ? 'start' : 'center' }); } }
-V.writing = () => head('Writing', `Two tasks, ${T.W.minutes} minutes. Task 2 gives more points, so keep about 18 minutes for it.`) + (st.W.mode ? `<div class="band tint"><div class="stackv" id="wbody">${wbody()}</div></div>` : `<div class="band tint">${modes('W', `The clock starts now: ${T.W.minutes} minutes for the two tasks.`, 'There is no clock. The advice for each task is open.')}</div>`) + end('writing');
+V.writing = () => head('Writing', `Two tasks, ${T.W.minutes} minutes. Task 2 gives more points, so keep about 18 minutes for it.`, st.W.mode ? `<div class="row">${change('W')}</div>` : '') + (st.W.mode ? `<div class="band tint"><div class="stackv" id="wbody">${wbody()}</div></div>` : `<div class="band tint">${modes('W', `The clock starts now: ${T.W.minutes} minutes for the two tasks.`, 'There is no clock. The advice for each task is open.')}</div>`) + end('writing');
 
 /* ---------- Speaking ---------- */
 let prep = 0, ptm = 0;
@@ -228,12 +236,13 @@ function speak() {
   <div><h2>${p.name}. ${p.title}</h2><p>${p.say}</p><p class="small">${p.real}</p></div>
   ${c ? `<div class="card7"><h3>${c.title}</h3>${c.scene ? `<div class="scene">${SCENE[c.scene]()}</div><p><b>Which idea is the best?</b></p><ol type="A">${c.ideas.map(x => `<li>${x}</li>`).join('')}</ol>` : `<ul class="mind">${c.ideas.map(x => `<li>${x}</li>`).join('')}</ul>`}</div>` : `<div class="speech">${face('emma', '#e2dcf6')}<p>${q}</p></div>`}
   <div class="row">${P(i == 6 ? 'say-s2' : i == 7 ? 'say-s3' : 'q-' + (i + 1), c ? 'Hear the examiner' : 'Hear the question')}${c ? `<button data-act="prep">${prep ? 'Stop the clock' : 'Prepare for 1 minute'}</button><span class="prep" id="prep">${prep ? mmss(prep) : ''}</span>` : ''}</div>
-  <p>You can start like this:</p><ul class="starts">${s.map(x => `<li>${x}</li>`).join('')}</ul><div class="answer" id="answer">${Answer.html()}</div>
+  <p>You can start like this:</p><ul class="starts">${s.map(x => `<li>${x}</li>`).join('')}</ul><p class="prep" id="recleft" style="font-size:19px"></p><div class="answer" id="answer">${Answer.html()}</div>
   <details><summary>See and hear one good answer</summary><p class="quote tip">${model}</p><div class="row">${P('m-' + (i + 1), 'Listen')}</div></details>
   <div class="row"><button class="go" data-act="cnext">${i < 9 ? 'Next card' : 'See my results'}</button><span class="small" id="said-n">${LESSON.ask.filter((_, k) => st.said[k]).length} of 10 answered</span></div>`;
 }
-V.speaking = () => head('Speaking', 'Three parts and ten cards, about 12 minutes. The examiner asks, you record your answer, and you get feedback with the VSTEP speaking bands.')
-  + `<div class="band tint"><div class="cols"><section class="quiz" id="speak">${speak()}</section><div class="stackv"><div id="stip">${tips(T.S.parts[partOf(st.card)].tip, 1)}</div><div class="stackv" id="profile">${Answer.profile()}</div><h3>In class</h3><p>Work in pairs. The examiner reads the questions and looks at a watch. The candidate looks only at the cards for Parts 2 and 3. After six minutes, change roles.</p><p><b>The examiner writes three things:</b> one good sentence, one mistake, and one word that was difficult to hear.</p><p class="small">${SITE ? 'Your browser writes down your words. Some browsers send your voice to their own speech service for this.' : 'Your words go to Claude for feedback and use your own Claude account.'} The page checks your sounds on your own device. You don’t have to give real personal details.</p></div></div></div>` + end('speaking');
+const change = k => `<button data-again="${k}">Change the mode</button>`;
+V.speaking = () => head('Speaking', 'Three parts and ten cards, about 12 minutes. The examiner asks, you record your answer, and you get feedback with the VSTEP speaking bands.', st.S.mode ? `<div class="row">${st.end.S ? '<button class="go" id="spend" data-act="spend">Finish the speaking test</button>' : ''}${change('S')}</div>` : '')
+  + (!st.S.mode ? `<div class="band tint">${modes('S', 'The clock starts now: 12 minutes for ten cards. Record all your answers first. Get feedback after the test.', 'There is no clock for the whole test. Get feedback after each answer, and record it again.')}</div>` : `<div class="band tint"><div class="cols"><section class="quiz" id="speak">${speak()}</section><div class="stackv"><div id="stip">${tips(T.S.parts[partOf(st.card)].tip, 1)}</div><div class="stackv" id="profile">${Answer.profile()}</div><h3>In class</h3><p>Work in pairs. The examiner reads the questions and looks at a watch. The candidate looks only at the cards for Parts 2 and 3. After six minutes, change roles.</p><p><b>The examiner writes three things:</b> one good sentence, one mistake, and one word that was difficult to hear.</p><p class="small">${SITE ? 'Your browser writes down your words. Some browsers send your voice to their own speech service for this.' : 'Your words go to Claude for feedback and use your own Claude account.'} The page checks your sounds on your own device. You don’t have to give real personal details.</p></div></div></div>`) + end('speaking');
 function cardGo(i) { Answer.drop(); stop(); clearInterval(ptm); prep = 0; st.card = i; save(); $('#speak').innerHTML = speak(); $('#stip').innerHTML = tips(T.S.parts[partOf(i)].tip, 1); $('#speak').scrollIntoView({ block: 'start' }); }
 
 /* ---------- Results ---------- */
@@ -272,7 +281,8 @@ const act = {
   qagain() { st.quick = { i: 0, r: [] }; save(); $('#quick').innerHTML = quick(); nav(); },
   deck() { run = true; step(1); }, wsend: send, wstop() { busy?.ctl.abort(); busy = null; wdraw(); }, copytext() { copy(txt7()); }, copyres() { copy(resText()); },
   prep() { clearInterval(ptm); if (prep) { prep = 0; } else { stop(); prep = 60; const t0 = Date.now(); ptm = setInterval(() => { prep = Math.max(0, 60 - (Date.now() - t0) / 1000); const e = $('#prep'); if (!e) return clearInterval(ptm); e.textContent = prep ? mmss(prep) : 'Now speak.'; if (!prep) { clearInterval(ptm); $('[data-act=prep]').textContent = 'Prepare for 1 minute'; } }, 250); } $('[data-act=prep]').textContent = prep ? 'Stop the clock' : 'Prepare for 1 minute'; $('#prep').textContent = prep ? mmss(prep) : ''; },
-  cnext() { if (st.card < 9) cardGo(st.card + 1); else location.hash = '#results'; },
+  spend() { delete st.end.S; save(); $('#spend').remove(); st.card = 0; cardGo(0); toast('Well done! Now press Get feedback on each card.'); },
+  cnext() { if (st.card < 9) cardGo(st.card + 1); else { delete st.end.S; save(); location.hash = '#results'; } },
   clear(b) { if (b.dataset.sure) { Answer.clear(); busy?.ctl.abort(); busy = null; note = ''; st = blank(); save(); show(); toast('Your work is cleared.'); } else { b.dataset.sure = 1; b.textContent = 'Press again to clear everything'; } }
 };
 main.addEventListener('click', e => {
@@ -287,8 +297,8 @@ main.addEventListener('click', e => {
   else if (d.pick) { const [k, i, j] = d.pick.split(':'); st[k].a[i] = +j; save(); $('#' + k + i).querySelectorAll('[data-pick]').forEach((x, n) => x.setAttribute('aria-pressed', n == j)); const n = $(`[data-n="${k}"]`); if (n) n.textContent = `${given(k)} of ${T[k].q.length} answered`; }
   else if (d.ev) { const [k, i] = d.ev.split(':'); showEv(k, +i); }
   else if (d.hand) { const k = d.hand, miss = T[k].q.length - given(k); if (miss && !d.sure) { d.sure = 1; b.textContent = `${miss} without an answer. Press again to hand in`; $('#' + k + T[k].q.findIndex((_, i) => st[k].a[i] == null)); return; } submit(k); }
-  else if (d.mode) { const [k, m] = d.mode.split(':'); st[k].mode = m; if (m == 'test' && LEN[k]) { st.end = { [k]: Date.now() + LEN[k] * 1000 }; } save(); show(false); (k == 'L' && m == 'test' ? $('#deck') : k == 'W' ? $('#wbody') : $('.exam')).scrollIntoView({ block: 'start' }); if (k == 'L') scrollTo(0, 0); }
-  else if (d.again) { const k = d.again; st[k] = { mode: '', a: [], done: false, pos: 0 }; delete st.end[k]; save(); show(); }
+  else if (d.mode) { const [k, m] = d.mode.split(':'); st[k].mode = m; if (m == 'test' && LEN[k]) { st.end = { [k]: Date.now() + LEN[k] * 1000 }; } save(); show(false); (k == 'L' && m == 'test' ? $('#deck') : k == 'W' ? $('#wbody') : k == 'S' ? $('#speak') : $('.exam')).scrollIntoView({ block: 'start' }); if (k == 'L') scrollTo(0, 0); }
+  else if (d.again) { const k = d.again; if (k == 'W' || k == 'S') st[k].mode = ''; else st[k] = { mode: '', a: [], done: false, pos: 0 }; delete st.end[k]; save(); show(); }
   else if (d.task) { if (busy) { busy.ctl.abort(); busy = null; } st.W.k = d.task; note = ''; save(); wdraw(); $('#wbody').scrollIntoView({ block: 'start' }); }
   else if (d.card) cardGo(+d.card);
   else if (d.jump) $('#' + d.jump).scrollIntoView({ behavior: 'smooth' });
