@@ -1,0 +1,23 @@
+/* Review lessons: the parts that the teaching lessons do not have. */
+.cards img.pic{width:100%;height:auto;aspect-ratio:320/220;display:block}.cards.rev{grid-template-columns:repeat(5,1fr)}@media(max-width:960px){.cards.rev{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.cards.rev{grid-template-columns:1fr 1fr}}
+.gram{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));list-style:none;padding:0;margin:0}.gram>li{margin:0;background:var(--card);border-radius:14px;padding:18px 20px;display:grid;gap:8px;align-content:start}.gram .small{color:var(--soft)}.gram s{color:var(--bad)}.gram b.good{color:var(--good)}.gram ul{padding-left:18px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);vertical-align:top}th{font-size:15px;color:var(--soft)}.tw{overflow-x:auto}
+.modes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.modes>div{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:20px;display:grid;gap:10px;align-content:start;justify-items:start}
+.exam{counter-reset:none}.exam li{scroll-margin-top:90px}.exam li.now legend{color:var(--pink)}
+.exam .row{grid-column:1/-1}
+.part{scroll-margin-top:80px}
+#deck{position:sticky;top:60px;z-index:4;background:var(--deep);color:#fff;border-radius:14px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}#deck b{font-size:19px}#deck span{flex:1 1 220px}#deck .bar{flex:1 1 100%;height:6px}
+#clock{position:fixed;right:16px;bottom:16px;z-index:8;background:var(--deep);color:#fff;border-radius:12px;padding:9px 16px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px #0004;display:flex;gap:10px;align-items:center}#clock.low{background:var(--bad);color:var(--bg)}
+.paper{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}@media(max-width:900px){.paper{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.sheet{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;padding-right:10px}}
+.sheet{display:grid;gap:18px}.paper .exam fieldset{grid-template-columns:minmax(0,1fr)}
+.wd.ev{background:#bfe3f5;color:#0b3a57;box-shadow:0 0 0 2px #bfe3f5}.spot{font-weight:800;color:var(--pink)}
+.lnx{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:8px 0;font-size:18px;line-height:1.7}.lnx p{max-width:none}.lnx .play{width:46px;justify-content:center;padding:6px 0}
+.card7{background:var(--card);border:3px solid var(--sun);border-radius:16px;padding:20px;display:grid;gap:14px}.card7 ol{display:grid;gap:8px;font-size:18px}
+.mind{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;padding:0;margin:0}.mind li{margin:0;background:var(--panel);border-radius:12px;padding:12px 16px;font-weight:600}
+.wtext{min-height:300px}.gauge{height:10px;border-radius:5px;background:var(--panel);overflow:hidden}.gauge i{display:block;height:100%;background:var(--sun)}.gauge i.ok{background:var(--good)}
+.scores{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.scores>div{border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start;background:var(--card)}.scores strong{font-size:38px;line-height:1.05}.scores input{max-width:110px}
+.again7{list-style:none;padding:0;margin:0;display:grid;gap:12px}.again7 li{margin:0;padding:14px 18px;border-radius:12px;background:var(--card);display:grid;gap:4px}.again7 a{color:var(--pink);font-weight:700;text-decoration:underline}
+.prep{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.exam legend::before{content:none}.exam fieldset{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.tint .tip,.tint .gauge{background:var(--card)}
