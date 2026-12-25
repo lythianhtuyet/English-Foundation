@@ -169,15 +169,15 @@ const TEST = {
 
   /* ---------- writing ---------- */
   W: {
-    minutes: 30,
+    minutes: 25,
     tasks: {
-      t1: { name: 'Task 1: an email', time: 12, min: 60, max: 90, real: 'In VSTEP: 120 words or more, 20 minutes, one third of the points.', reader: 'Hannah, a new pen friend', title: 'an email to Hannah',
+      t1: { name: 'Task 1: an email', time: 10, min: 60, max: 90, real: 'In VSTEP: 120 words or more, 20 minutes, one third of the points.', reader: 'Hannah, a new pen friend', title: 'an email to Hannah',
         say: 'You have a new pen friend in Wales. Read a part of her email. Write an email to answer her.',
         mail: ['Hi!', 'I’m Hannah, your new pen friend. I’m twenty and I’m a student in Cardiff. I’ve got two brothers and a very big dog. My house is never quiet!', 'What about you? Who is in your family, and what are they like? What do you usually do at the weekend? And what are you doing today? Tell me everything!', 'Best wishes,', 'Hannah'],
         points: ['who is in your family, and what one person is like', 'what you usually do at the weekend', 'what you are doing today or at the moment', 'one question for Hannah'],
         tip: ['Answer all three of her questions. Then ask one question.', 'Start with Hi Hannah, and end with Best wishes, and your name.', 'Family: be, have got. Weekend: present simple. Today: present continuous.'],
         model: ['Hi Hannah,', 'Thank you for your email. I’m Mai, I’m twenty, and I live in Can Tho.', 'There are five people in my family. My father is quiet, but my grandmother is funny. She plays chess with me and she always wins.', 'At the weekend I usually do the housework first, and then I go swimming with my cousin. On Sunday evening we cook dinner together.', 'Today I’m at home because it’s raining. My brother is sleeping, and I’m listening to music.', 'What’s your dog’s name?', 'Best wishes,', 'Mai'] },
-      t2: { name: 'Task 2: an essay', time: 18, min: 80, max: 120, real: 'In VSTEP: 250 words or more, 40 minutes, two thirds of the points.', reader: 'your teacher', title: 'a short essay',
+      t2: { name: 'Task 2: an essay', time: 15, min: 80, max: 120, real: 'In VSTEP: 250 words or more, 40 minutes, two thirds of the points.', reader: 'your teacher', title: 'a short essay',
         say: 'Read the question and write a short essay with three small paragraphs.',
         ask: 'Some people like to spend their free time alone. Other people like to spend it with family or friends. Which do you like more? Give reasons and an example from your life.',
         points: ['your opinion: alone, or with other people', 'one or two reasons', 'an example from your life', 'a last sentence with your opinion again'],
